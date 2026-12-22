@@ -1,0 +1,3351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MathSpark IMO — SOF Maths Olympiad Practice (Class 1 &amp; 2)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Cpath d='M16 5l3.2 6.6 7.3 1-5.3 5.1 1.3 7.3-6.5-3.4-6.5 3.4 1.3-7.3-5.3-5.1 7.3-1z' fill='%23fde047'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f4f7fc;
+      --card: #ffffff;
+      --border: #d8e1ee;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --sec-logical: #0d9488;
+      --sec-logical-soft: rgba(13, 148, 136, 0.12);
+      --sec-math: #2563eb;
+      --sec-math-soft: rgba(37, 99, 235, 0.12);
+      --sec-everyday: #d97706;
+      --sec-everyday-soft: rgba(217, 119, 6, 0.14);
+      --sec-achievers: #e11d48;
+      --sec-achievers-soft: rgba(225, 29, 72, 0.12);
+      --joy-emerald: #16a34a;
+      --joy-emerald-soft: rgba(22, 163, 74, 0.14);
+      --joy-amber: #f59e0b;
+      --joy-coral: #ef4444;
+      --joy-sky: #0ea5e9;
+    }
+
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1220;
+        --card: #131d31;
+        --border: #263552;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Tactile chunky kid-friendly buttons */
+    .btn-tactile {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    .btn-primary-chunk {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #1d4ed8;
+    }
+    .btn-primary-chunk:hover:not(:disabled) { background: #3b82f6; }
+    .btn-primary-chunk:active:not(:disabled) { box-shadow: 0 1px 0 #1d4ed8; transform: translateY(3px); }
+
+    .btn-success-chunk {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #15803d;
+    }
+    .btn-success-chunk:hover:not(:disabled) { background: #22c55e; }
+    .btn-success-chunk:active:not(:disabled) { box-shadow: 0 1px 0 #15803d; transform: translateY(3px); }
+
+    .btn-amber-chunk {
+      background: #d97706;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #b45309;
+    }
+    .btn-amber-chunk:hover:not(:disabled) { background: #f59e0b; }
+    .btn-amber-chunk:active:not(:disabled) { box-shadow: 0 1px 0 #b45309; transform: translateY(3px); }
+
+    .btn-rose-chunk {
+      background: #e11d48;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #be123c;
+    }
+    .btn-rose-chunk:hover:not(:disabled) { background: #f43f5e; }
+    .btn-rose-chunk:active:not(:disabled) { box-shadow: 0 1px 0 #be123c; transform: translateY(3px); }
+
+    .btn-teal-chunk {
+      background: #0d9488;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #0f766e;
+    }
+    .btn-teal-chunk:hover:not(:disabled) { background: #14b8a6; }
+    .btn-teal-chunk:active:not(:disabled) { box-shadow: 0 1px 0 #0f766e; transform: translateY(3px); }
+
+    .option-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 0 3px 0 var(--border);
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.12s ease;
+    }
+    .option-card:hover:not(:disabled):not(.opt-correct):not(.opt-wrong) {
+      border-color: #3b82f6;
+      transform: translateY(-1px);
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .option-card.opt-selected {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.10);
+      box-shadow: 0 3px 0 #2563eb;
+    }
+    .option-card.opt-correct {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.13);
+      box-shadow: 0 3px 0 #16a34a;
+    }
+    .option-card.opt-wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      box-shadow: 0 3px 0 #ef4444;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      70% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes shakeSoft {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+    @keyframes toastRise {
+      0% { transform: translate(-50%, 18px) scale(0.92); opacity: 0; }
+      15% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      85% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -10px) scale(0.96); opacity: 0; }
+    }
+    .anim-pop { animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-float { animation: floatSoft 3.2s ease-in-out infinite; }
+    .anim-shake { animation: shakeSoft 0.28s ease; }
+    .anim-toast { animation: toastRise 3s ease forwards; }
+
+    .svg-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .hero-surface {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(13, 148, 136, 0.13) 55%, rgba(245, 158, 11, 0.14) 100%);
+      border: 2px solid var(--border);
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: 2px;
+    }
+
+    .card-panel {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast-root" class="fixed bottom-5 left-1/2 z-50 pointer-events-none" style="transform:translateX(-50%);"></div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]" style="backdrop-filter: blur(10px);">
+    <div class="max-w-5xl mx-auto px-2 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
+      <!-- Brand / Home Button -->
+      <button id="btn-logo-home" type="button" class="flex items-center gap-2 text-left min-w-0 shrink-0 group cursor-pointer" aria-label="Go to home">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 shadow-sm" style="background: linear-gradient(135deg, #2563eb, #0d9488);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="sm:w-6 sm:h-6">
+            <path d="M12 2.5L14.8 8.3L21.2 9.2L16.6 13.7L17.7 20L12 17L6.3 20L7.4 13.7L2.8 9.2L9.2 8.3L12 2.5Z" fill="#fde047" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0 hidden sm:block">
+          <div class="font-extrabold text-base leading-tight tracking-tight truncate">MathSpark IMO</div>
+          <div class="text-xs text-[var(--muted-foreground)] leading-tight truncate">SOF Olympiad Studio</div>
+        </div>
+      </button>
+
+      <!-- Grade Switcher -->
+      <div class="flex items-center p-0.5 sm:p-1 rounded-xl sm:rounded-2xl bg-[var(--background)] border border-[var(--border)] shrink-0" role="group" aria-label="Choose class level">
+        <button id="btn-grade-1" type="button" data-grade="1" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+          Class 1
+        </button>
+        <button id="btn-grade-2" type="button" data-grade="2" class="px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-extrabold whitespace-nowrap transition cursor-pointer">
+          Class 2
+        </button>
+      </div>
+
+      <!-- Right Stats & Sound -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div id="pill-streak" title="Current correct streak" class="flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-extrabold tabular-nums">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="sm:w-4 sm:h-4">
+            <path d="M12.5 2C12.5 2 18 6.8 18 12.2C18 16.5 15.1 20.5 11.5 20.5C7.9 20.5 5 17.2 5 13C5 9.8 7 7.6 8.2 6.8C8.2 6.8 8 9.2 9.8 10C9.8 10 9.1 5.8 12.5 2Z" fill="#f97316"/>
+            <path d="M12 11.5C12 11.5 14.5 13.7 14.5 16C14.5 17.7 13.4 19 11.8 19C10.3 19 9.2 17.7 9.2 16.1C9.2 14.4 10.6 13.3 12 11.5Z" fill="#fde047"/>
+          </svg>
+          <span id="stat-streak">0</span>
+        </div>
+        <button id="btn-pill-stars" type="button" title="Stars &amp; stickers" class="flex items-center gap-1 px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-extrabold tabular-nums cursor-pointer hover:border-amber-500 transition">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="sm:w-4 sm:h-4">
+            <path d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z" fill="#f59e0b" stroke="#d97706" stroke-width="1"/>
+          </svg>
+          <span id="stat-stars">0</span>
+        </button>
+        <button id="btn-sound-toggle" type="button" aria-label="Toggle sound effects" title="Sound On/Off" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl border border-[var(--border)] bg-[var(--background)] flex items-center justify-center shrink-0 cursor-pointer hover:border-blue-500 transition">
+          <svg id="icon-sound" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="sm:w-[18px] sm:h-[18px]"></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic View Root -->
+  <main id="app-root" class="max-w-5xl mx-auto px-3 sm:px-5 py-5 sm:py-7 pb-14"></main>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =====================================================================
+       1. CONSTANTS & SOF IMO BLUEPRINT
+    ===================================================================== */
+    const STORAGE_KEY = 'mathspark_imo_v1';
+
+    const SECTIONS = {
+      logical: {
+        id: 'logical',
+        name: 'Logical Reasoning',
+        short: 'Logical',
+        color: '#0d9488',
+        soft: 'rgba(13, 148, 136, 0.13)',
+        btnClass: 'btn-teal-chunk',
+        fullCount: 10,
+        miniCount: 3,
+        marks: 1,
+        desc: 'Patterns, odd one out, shapes, ranking & days'
+      },
+      math: {
+        id: 'math',
+        name: 'Mathematical Reasoning',
+        short: 'Math',
+        color: '#2563eb',
+        soft: 'rgba(37, 99, 235, 0.13)',
+        btnClass: 'btn-primary-chunk',
+        fullCount: 10,
+        miniCount: 3,
+        marks: 1,
+        desc: 'Numbers, abacus, sums, ruler, weight & charts'
+      },
+      everyday: {
+        id: 'everyday',
+        name: 'Everyday Mathematics',
+        short: 'Everyday',
+        color: '#d97706',
+        soft: 'rgba(217, 119, 6, 0.14)',
+        btnClass: 'btn-amber-chunk',
+        fullCount: 10,
+        miniCount: 2,
+        marks: 1,
+        desc: 'Indian ₹ money, clocks, time & story problems'
+      },
+      achievers: {
+        id: 'achievers',
+        name: 'Achievers Section',
+        short: 'Achievers',
+        color: '#e11d48',
+        soft: 'rgba(225, 29, 72, 0.12)',
+        btnClass: 'btn-rose-chunk',
+        fullCount: 5,
+        miniCount: 2,
+        marks: 2,
+        desc: '2-mark brain teasers, picture algebra & mysteries'
+      }
+    };
+
+    const SECTION_ORDER = ['logical', 'math', 'everyday', 'achievers'];
+
+    const TOPICS = [
+      { id: 'patterns', section: 'logical', name: 'Patterns & Trains', desc: 'Repeating shapes & number skips' },
+      { id: 'odd_one', section: 'logical', name: 'Odd One & Ranking', desc: 'Spot the difference & line order' },
+      { id: 'spatial', section: 'logical', name: 'Shapes & Counting', desc: 'Hidden shapes, groups & stacks' },
+      { id: 'analogies', section: 'logical', name: 'Position & Days', desc: 'Before/after, calendar & clues' },
+
+      { id: 'numbers', section: 'math', name: 'Abacus & Place Value', desc: 'Tens, ones, hundreds & digits' },
+      { id: 'add_sub', section: 'math', name: 'Add & Subtract', desc: 'Number lines & missing sums' },
+      { id: 'geometry_measure', section: 'math', name: 'Length, Weight & Solids', desc: 'Rulers, scales & 3D shapes' },
+      { id: 'mult_data', section: 'math', name: 'Groups & Pictographs', desc: 'Equal groups & picture charts' },
+
+      { id: 'money', section: 'everyday', name: 'Indian Money (₹)', desc: 'Rupee coins, notes & change' },
+      { id: 'time', section: 'everyday', name: 'Clocks & Time', desc: 'Reading clocks & elapsed time' },
+      { id: 'word_problems', section: 'everyday', name: 'Story Problems', desc: 'Fun real-life word puzzles' },
+
+      { id: 'balance_algebra', section: 'achievers', name: 'Picture Algebra', desc: 'Balance scales & symbol values' },
+      { id: 'hots_number', section: 'achievers', name: 'Mystery Numbers', desc: 'Digit riddles & magic squares' },
+      { id: 'hots_word', section: 'achievers', name: 'Smart Brain-Teasers', desc: 'Tricky gaps, ages & chart clues' }
+    ];
+
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map(t => [t.id, t]));
+
+    const BADGES = [
+      { id: 'first_spark', title: 'First Spark', desc: 'Answer your 1st question', color: '#f59e0b', icon: 'spark' },
+      { id: 'streak_5', title: 'Hot Streak', desc: '5 correct answers in a row', color: '#f97316', icon: 'flame' },
+      { id: 'streak_10', title: 'Super Streak', desc: '10 correct answers in a row', color: '#ef4444', icon: 'crown' },
+      { id: 'no_hint_5', title: 'Solo Solver', desc: '5 right in a row with no hints', color: '#8b5cf6', icon: 'bolt' },
+      { id: 'logical_5', title: 'Logic Detective', desc: '5 Logical Reasoning right', color: '#0d9488', icon: 'magnifier' },
+      { id: 'math_5', title: 'Number Ninja', desc: '5 Math Reasoning right', color: '#2563eb', icon: 'abacus' },
+      { id: 'everyday_5', title: 'Shop & Clock Pro', desc: '5 Everyday Math right', color: '#d97706', icon: 'clock' },
+      { id: 'achiever_3', title: 'Achiever Star', desc: '3 Achievers (2-mark) right', color: '#e11d48', icon: 'diamond' },
+      { id: 'mock_done', title: 'Mock Challenger', desc: 'Finish a timed Mock Test', color: '#0284c7', icon: 'flag' },
+      { id: 'mock_gold', title: 'Golden Owl', desc: 'Score 85%+ in a Mock Test', color: '#eab308', icon: 'trophy' },
+      { id: 'mistake_buster', title: 'Mistake Buster', desc: 'Fix 3 saved mistakes', color: '#16a34a', icon: 'shield' },
+      { id: 'daily_champ', title: 'Daily Champ', desc: 'Practice 10 questions today', color: '#ec4899', icon: 'medal' }
+    ];
+
+    const PRAISE_WORDS = [
+      'Brilliant thinking!',
+      'Woohoo, you nailed it!',
+      'Super math brain!',
+      'Spot on, champion!',
+      'High five! Right answer!',
+      'Sparkling work!',
+      'You solved it like a pro!'
+    ];
+
+    const ENCOURAGE_WORDS = [
+      'Good try! Every mistake helps our brain grow.',
+      'Almost there! Let’s walk through it together.',
+      'Nice effort! Check the easy trick below.',
+      'Tricky one! You’ll get the next one!'
+    ];
+
+    const KID_NAMES = ['Aarav', 'Diya', 'Kabir', 'Meera', 'Rohan', 'Anaya', 'Vivaan', 'Tara', 'Ishaan', 'Sia'];
+    const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    /* =====================================================================
+       2. RANDOM & UTILITY HELPERS
+    ===================================================================== */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const pick = arr => arr[randInt(0, arr.length - 1)];
+    const shuffle = arr => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    };
+    const escHtml = str => String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    function ordinal(n) {
+      const num = Math.abs(Math.trunc(n));
+      const mod100 = num % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+      const mod10 = num % 10;
+      if (mod10 === 1) return `${n}st`;
+      if (mod10 === 2) return `${n}nd`;
+      if (mod10 === 3) return `${n}rd`;
+      return `${n}th`;
+    }
+
+    /**
+     * Builds 4 unique options from correct answer + candidate distractors.
+     * Ensures no duplicate labels and optionally sorts ascending if all are pure numbers.
+     */
+    function makeOptions(correct, candidates, { sortNumeric = false, minNum = null, unit = '' } = {}) {
+      const fmt = v => `${v}${unit}`;
+      const correctStr = fmt(correct);
+      const set = new Set([correctStr]);
+      const pool = shuffle(candidates.filter(c => c !== undefined && c !== null));
+      for (const c of pool) {
+        if (set.size >= 4) break;
+        if (typeof c === 'number' && minNum !== null && c < minNum) continue;
+        const s = fmt(c);
+        if (s !== correctStr && !set.has(s)) set.add(s);
+      }
+      let bump = 1;
+      while (set.size < 4) {
+        if (typeof correct === 'number') {
+          const v = correct + bump;
+          const v2 = correct - bump;
+          if (!set.has(fmt(v))) set.add(fmt(v));
+          else if ((minNum === null || v2 >= minNum) && !set.has(fmt(v2))) set.add(fmt(v2));
+        } else {
+          set.add(`Option ${bump}`);
+        }
+        bump++;
+      }
+      let opts = Array.from(set);
+      if (sortNumeric) {
+        opts.sort((a, b) => parseFloat(a) - parseFloat(b));
+      } else {
+        opts = shuffle(opts);
+      }
+      return { options: opts, correctIndex: opts.indexOf(correctStr) };
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    /* =====================================================================
+       3. INLINE SVG VISUAL HELPERS (crisp, theme-friendly, min 12px text)
+    ===================================================================== */
+    function drawShape(shape, cx, cy, r, fill, stroke = '#1e293b') {
+      const sw = 2;
+      switch (shape) {
+        case 'circle':
+          return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        case 'square':
+          return `<rect x="${cx - r * 0.85}" y="${cy - r * 0.85}" width="${r * 1.7}" height="${r * 1.7}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        case 'triangle':
+          return `<polygon points="${cx},${cy - r * 0.95} ${cx + r * 0.95},${cy + r * 0.8} ${cx - r * 0.95},${cy + r * 0.8}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+        case 'diamond':
+          return `<polygon points="${cx},${cy - r} ${cx + r * 0.88},${cy} ${cx},${cy + r} ${cx - r * 0.88},${cy}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+        case 'star': {
+          const pts = [];
+          for (let i = 0; i < 10; i++) {
+            const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+            const rad = i % 2 === 0 ? r * 1.02 : r * 0.46;
+            pts.push(`${(cx + Math.cos(ang) * rad).toFixed(1)},${(cy + Math.sin(ang) * rad).toFixed(1)}`);
+          }
+          return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+        }
+        case 'hexagon': {
+          const pts = [];
+          for (let i = 0; i < 6; i++) {
+            const ang = (Math.PI / 3) * i;
+            pts.push(`${(cx + Math.cos(ang) * r * 0.95).toFixed(1)},${(cy + Math.sin(ang) * r * 0.95).toFixed(1)}`);
+          }
+          return `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+        }
+        case 'heart':
+          return `<path d="M ${cx} ${cy + r * 0.82} C ${cx - r * 1.1} ${cy + r * 0.1}, ${cx - r * 1.05} ${cy - r * 0.9}, ${cx} ${cy - r * 0.35} C ${cx + r * 1.05} ${cy - r * 0.9}, ${cx + r * 1.1} ${cy + r * 0.1}, ${cx} ${cy + r * 0.82} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"/>`;
+        case 'oval':
+          return `<ellipse cx="${cx}" cy="${cy}" rx="${r * 1.12}" ry="${r * 0.68}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        case 'rect':
+          return `<rect x="${cx - r * 1.15}" y="${cy - r * 0.65}" width="${r * 2.3}" height="${r * 1.3}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+        default:
+          return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`;
+      }
+    }
+
+    const SHAPE_COLORS = {
+      red: '#ef4444',
+      blue: '#3b82f6',
+      green: '#22c55e',
+      yellow: '#facc15',
+      orange: '#f97316',
+      purple: '#a855f7',
+      pink: '#ec4899',
+      teal: '#14b8a6'
+    };
+
+    const SHAPE_LABEL = {
+      circle: 'Circle',
+      square: 'Square',
+      triangle: 'Triangle',
+      diamond: 'Diamond',
+      star: 'Star',
+      hexagon: 'Hexagon',
+      heart: 'Heart',
+      oval: 'Oval',
+      rect: 'Rectangle'
+    };
+
+    function drawClockSVG(hours, minutes) {
+      const cx = 110, cy = 105, r = 82;
+      let ticks = '';
+      for (let i = 0; i < 60; i++) {
+        const ang = (i * 6 - 90) * (Math.PI / 180);
+        const isHour = i % 5 === 0;
+        const r1 = isHour ? r - 11 : r - 6;
+        const r2 = r - 2;
+        ticks += `<line x1="${(cx + Math.cos(ang) * r1).toFixed(1)}" y1="${(cy + Math.sin(ang) * r1).toFixed(1)}" x2="${(cx + Math.cos(ang) * r2).toFixed(1)}" y2="${(cy + Math.sin(ang) * r2).toFixed(1)}" stroke="${isHour ? '#1e293b' : '#94a3b8'}" stroke-width="${isHour ? 3 : 1.3}" stroke-linecap="round"/>`;
+      }
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const ang = (n * 30 - 90) * (Math.PI / 180);
+        const nx = cx + Math.cos(ang) * (r - 25);
+        const ny = cy + Math.sin(ang) * (r - 25) + 5;
+        nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">${n}</text>`;
+      }
+      const mAng = (minutes * 6 - 90) * (Math.PI / 180);
+      const hAng = (((hours % 12) + minutes / 60) * 30 - 90) * (Math.PI / 180);
+      const hx = cx + Math.cos(hAng) * 34;
+      const hy = cy + Math.sin(hAng) * 34;
+      const mx = cx + Math.cos(mAng) * 47;
+      const my = cy + Math.sin(mAng) * 47;
+      return `<svg viewBox="0 0 220 210" width="210" role="img" aria-label="Analog clock">
+        <circle cx="${cx}" cy="${cy}" r="${r + 8}" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="#fffdf7" stroke="#e2e8f0" stroke-width="2"/>
+        ${ticks}${nums}
+        <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+        <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="6.5" fill="#1e293b"/>
+        <circle cx="${cx}" cy="${cy}" r="2.8" fill="#fde047"/>
+      </svg>`;
+    }
+
+    function drawAbacusSVG(digits, labels) {
+      const n = digits.length;
+      const rodGap = n === 3 ? 84 : 104;
+      const width = n === 3 ? 300 : 260;
+      const startX = (width - (n - 1) * rodGap) / 2;
+      const baseColors = n === 3 ? ['#e11d48', '#2563eb', '#16a34a'] : ['#2563eb', '#16a34a'];
+      let rods = '';
+      for (let i = 0; i < n; i++) {
+        const x = startX + i * rodGap;
+        rods += `<rect x="${x - 4}" y="28" width="8" height="122" rx="4" fill="#94a3b8"/>`;
+        const count = digits[i];
+        for (let b = 0; b < count; b++) {
+          const by = 140 - b * 12.2;
+          rods += `<ellipse cx="${x}" cy="${by}" rx="20" ry="6.2" fill="${baseColors[i]}" stroke="#0f172a" stroke-width="1.3"/>`;
+        }
+        rods += `<text x="${x}" y="176" text-anchor="middle" font-size="14" font-weight="800" fill="${baseColors[i]}">${labels[i]}</text>`;
+      }
+      return `<svg viewBox="0 0 ${width} 192" width="${width}" role="img" aria-label="Abacus showing beads">
+        <rect x="18" y="148" width="${width - 36}" height="14" rx="7" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+        ${rods}
+      </svg>`;
+    }
+
+    function drawNumberLineSVG(start, end, step, fromVal, jumpDelta, hideTarget = true) {
+      const values = [];
+      for (let v = start; v <= end; v += step) values.push(v);
+      const padL = 32, padR = 32, lineW = 360 - padL - padR;
+      const span = end - start;
+      const xOf = v => padL + ((v - start) / span) * lineW;
+      let ticks = '';
+      values.forEach(v => {
+        const x = xOf(v);
+        ticks += `<line x1="${x.toFixed(1)}" y1="74" x2="${x.toFixed(1)}" y2="88" stroke="#334155" stroke-width="2.5"/>`;
+        ticks += `<text x="${x.toFixed(1)}" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${v}</text>`;
+      });
+      const x1 = xOf(fromVal);
+      const targetVal = fromVal + jumpDelta;
+      const x2 = xOf(targetVal);
+      const mx = (x1 + x2) / 2;
+      const arcH = Math.max(26, Math.min(50, Math.abs(x2 - x1) * 0.32));
+      const arrowDir = jumpDelta > 0 ? -7 : 7;
+      const signLabel = jumpDelta > 0 ? `+${jumpDelta}` : `${jumpDelta}`;
+      return `<svg viewBox="0 0 360 120" width="380" role="img" aria-label="Number line jump">
+        <line x1="${padL - 12}" y1="81" x2="${360 - padR + 12}" y2="81" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+        ${ticks}
+        <circle cx="${x1.toFixed(1)}" cy="81" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+        <path d="M ${x1.toFixed(1)} 75 Q ${mx.toFixed(1)} ${(75 - arcH * 1.4).toFixed(1)} ${x2.toFixed(1)} 72" fill="none" stroke="${jumpDelta > 0 ? '#16a34a' : '#e11d48'}" stroke-width="3" stroke-dasharray="6 4"/>
+        <polygon points="${x2.toFixed(1)},74 ${(x2 + arrowDir).toFixed(1)},64 ${(x2 + arrowDir * 0.1).toFixed(1)},63" fill="${jumpDelta > 0 ? '#16a34a' : '#e11d48'}"/>
+        <rect x="${(mx - 22).toFixed(1)}" y="${(68 - arcH - 12).toFixed(1)}" width="44" height="22" rx="11" fill="${jumpDelta > 0 ? '#16a34a' : '#e11d48'}"/>
+        <text x="${mx.toFixed(1)}" y="${(68 - arcH + 4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${signLabel}</text>
+        <circle cx="${x2.toFixed(1)}" cy="81" r="6.5" fill="${hideTarget ? '#f59e0b' : '#16a34a'}" stroke="#ffffff" stroke-width="2"/>
+        ${hideTarget ? `<text x="${x2.toFixed(1)}" y="59" text-anchor="middle" font-size="14" font-weight="900" fill="#d97706">?</text>` : ''}
+      </svg>`;
+    }
+
+    function drawRulerSVG(startCm, endCm, objName = 'pencil') {
+      const maxCm = Math.max(12, endCm + 1);
+      const padL = 24, w = 400, inner = w - 48;
+      const xOf = cm => padL + (cm / maxCm) * inner;
+      let marks = '';
+      for (let i = 0; i <= maxCm; i++) {
+        const x = xOf(i);
+        marks += `<line x1="${x.toFixed(1)}" y1="68" x2="${x.toFixed(1)}" y2="85" stroke="#1e293b" stroke-width="2"/>`;
+        marks += `<text x="${x.toFixed(1)}" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">${i}</text>`;
+      }
+      const xStart = xOf(startCm);
+      const xEnd = xOf(endCm);
+      const barW = xEnd - xStart;
+      let objSvg = '';
+      if (objName === 'pencil') {
+        objSvg = `
+          <rect x="${xStart.toFixed(1)}" y="34" width="${Math.max(14, barW - 14).toFixed(1)}" height="20" rx="2" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+          <rect x="${xStart.toFixed(1)}" y="34" width="12" height="20" rx="2" fill="#f472b6" stroke="#be185d" stroke-width="1.6"/>
+          <polygon points="${(xEnd - 14).toFixed(1)},34 ${xEnd.toFixed(1)},44 ${(xEnd - 14).toFixed(1)},54" fill="#fde68a" stroke="#b45309" stroke-width="1.8" stroke-linejoin="round"/>
+          <polygon points="${(xEnd - 5).toFixed(1)},40.5 ${xEnd.toFixed(1)},44 ${(xEnd - 5).toFixed(1)},47.5" fill="#1e293b"/>`;
+      } else {
+        objSvg = `
+          <rect x="${xStart.toFixed(1)}" y="34" width="${barW.toFixed(1)}" height="20" rx="6" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+          <rect x="${(xStart + 10).toFixed(1)}" y="34" width="${Math.max(6, barW - 20).toFixed(1)}" height="20" fill="#14b8a6" opacity="0.6"/>`;
+      }
+      return `<svg viewBox="0 0 ${w} 122" width="410" role="img" aria-label="Object on centimeter ruler">
+        <line x1="${xStart.toFixed(1)}" y1="22" x2="${xStart.toFixed(1)}" y2="68" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="${xEnd.toFixed(1)}" y1="22" x2="${xEnd.toFixed(1)}" y2="68" stroke="#e11d48" stroke-width="1.8" stroke-dasharray="4 3"/>
+        ${objSvg}
+        <rect x="12" y="68" width="${w - 24}" height="42" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        ${marks}
+      </svg>`;
+    }
+
+    function drawRupeeToken(val, x, y) {
+      if (val <= 10 && val !== 10) {
+        const fills = { 1: '#e2e8f0', 2: '#cbd5e1', 5: '#fde047' };
+        const strokes = { 1: '#475569', 2: '#334155', 5: '#a16207' };
+        return `<g transform="translate(${x},${y})">
+          <circle cx="24" cy="24" r="22" fill="${fills[val] || '#fde68a'}" stroke="${strokes[val] || '#b45309'}" stroke-width="2.5"/>
+          <circle cx="24" cy="24" r="17" fill="none" stroke="${strokes[val] || '#b45309'}" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="24" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">₹${val}</text>
+        </g>`;
+      }
+      const noteStyle = {
+        10: ['#fed7aa', '#c2410c'],
+        20: ['#fef08a', '#a16207'],
+        50: ['#bae6fd', '#0369a1'],
+        100: ['#e9d5ff', '#7e22ce'],
+        200: ['#fecdd3', '#be123c']
+      };
+      const [bg, bd] = noteStyle[val] || ['#bbf7d0', '#15803d'];
+      return `<g transform="translate(${x},${y})">
+        <rect x="0" y="6" width="66" height="36" rx="6" fill="${bg}" stroke="${bd}" stroke-width="2.2"/>
+        <rect x="5" y="11" width="56" height="26" rx="3" fill="none" stroke="${bd}" stroke-width="1" opacity="0.6"/>
+        <text x="33" y="29" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">₹${val}</text>
+      </g>`;
+    }
+
+    function drawMoneySVG(items) {
+      let x = 14, y = 14, rowMax = 0;
+      let body = '';
+      const maxW = 390;
+      items.forEach(val => {
+        const w = val < 10 ? 54 : 74;
+        if (x + w > maxW - 10) {
+          x = 14;
+          y += 58;
+        }
+        body += drawRupeeToken(val, x, y);
+        x += w;
+        if (x > rowMax) rowMax = x;
+      });
+      const totalH = y + 62;
+      const totalW = Math.max(240, Math.min(maxW, rowMax + 14));
+      return `<svg viewBox="0 0 ${totalW} ${totalH}" width="${Math.min(400, totalW + 10)}" role="img" aria-label="Indian rupee coins and notes">
+        <rect x="4" y="4" width="${totalW - 8}" height="${totalH - 8}" rx="14" fill="rgba(148,163,184,0.12)" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+        ${body}
+      </svg>`;
+    }
+
+    function drawIconMini(kind, cx, cy, size = 11) {
+      switch (kind) {
+        case 'apple':
+          return `<circle cx="${cx}" cy="${cy + 1}" r="${size * 0.78}" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+            <path d="M ${cx} ${cy - size * 0.6} L ${cx + 2} ${cy - size * 1.05}" stroke="#78350f" stroke-width="2" stroke-linecap="round"/>
+            <ellipse cx="${cx + 4}" cy="${cy - size * 0.85}" rx="4" ry="2.2" fill="#22c55e" transform="rotate(-25 ${cx + 4} ${cy - size * 0.85})"/>`;
+        case 'mango':
+          return `<ellipse cx="${cx}" cy="${cy + 1}" rx="${size * 0.85}" ry="${size * 0.68}" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" transform="rotate(-18 ${cx} ${cy})"/>
+            <ellipse cx="${cx + 3}" cy="${cy - size * 0.82}" rx="4" ry="2" fill="#16a34a"/>`;
+        case 'star':
+          return drawShape('star', cx, cy, size * 0.9, '#facc15', '#b45309');
+        case 'ball':
+          return `<circle cx="${cx}" cy="${cy}" r="${size * 0.8}" fill="#3b82f6" stroke="#1e40af" stroke-width="1.3"/>
+            <path d="M ${cx - size * 0.6} ${cy} Q ${cx} ${cy - size * 0.55} ${cx + size * 0.6} ${cy}" fill="none" stroke="#ffffff" stroke-width="1.5"/>`;
+        case 'balloon':
+          return `<ellipse cx="${cx}" cy="${cy - 2}" rx="${size * 0.66}" ry="${size * 0.8}" fill="#ec4899" stroke="#9d174d" stroke-width="1.2"/>
+            <path d="M ${cx} ${cy + size * 0.6} Q ${cx - 2} ${cy + size} ${cx + 2} ${cy + size * 1.25}" fill="none" stroke="#475569" stroke-width="1.2"/>`;
+        case 'marble':
+          return `<circle cx="${cx}" cy="${cy}" r="${size * 0.72}" fill="#14b8a6" stroke="#0f766e" stroke-width="1.2"/>
+            <circle cx="${cx - 2.5}" cy="${cy - 2.5}" r="${size * 0.22}" fill="#ccfbf1"/>`;
+        case 'cupcake':
+          return `<polygon points="${cx - size * 0.65},${cy} ${cx + size * 0.65},${cy} ${cx + size * 0.45},${cy + size * 0.82} ${cx - size * 0.45},${cy + size * 0.82}" fill="#d97706" stroke="#92400e" stroke-width="1.2"/>
+            <ellipse cx="${cx}" cy="${cy - 1}" rx="${size * 0.74}" ry="${size * 0.52}" fill="#f472b6" stroke="#be185d" stroke-width="1.2"/>
+            <circle cx="${cx}" cy="${cy - size * 0.6}" r="2.8" fill="#ef4444"/>`;
+        default:
+          return drawShape('circle', cx, cy, size * 0.75, '#6366f1', '#312e81');
+      }
+    }
+
+    function drawBalanceSVG(leftItems, rightItems, tilt = 0) {
+      // tilt: -1 left heavier (left down), 0 balanced, 1 right heavier (right down)
+      const angle = tilt * 10;
+      const drawPan = (items, px, py) => {
+        let content = '';
+        const count = items.length;
+        const spread = 24;
+        const start = px - ((count - 1) * spread) / 2;
+        items.forEach((it, idx) => {
+          const ix = start + idx * spread;
+          if (typeof it === 'string') {
+            content += drawIconMini(it, ix, py - 14, 12);
+          } else {
+            content += `<rect x="${ix - 13}" y="${py - 26}" width="26" height="22" rx="4" fill="#64748b" stroke="#334155" stroke-width="1.5"/>
+              <text x="${ix}" y="${py - 11}" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">${it.label}</text>`;
+          }
+        });
+        return `<line x1="${px}" y1="${py - 46}" x2="${px - 36}" y2="${py}" stroke="#475569" stroke-width="2"/>
+          <line x1="${px}" y1="${py - 46}" x2="${px + 36}" y2="${py}" stroke="#475569" stroke-width="2"/>
+          <path d="M ${px - 42} ${py} Q ${px} ${py + 16} ${px + 42} ${py} Z" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+          ${content}`;
+      };
+      const leftY = 104 + tilt * -15;
+      const rightY = 104 + tilt * 15;
+      return `<svg viewBox="0 0 320 156" width="330" role="img" aria-label="Balance weighing scale">
+        <rect x="115" y="136" width="90" height="12" rx="6" fill="#334155"/>
+        <polygon points="160,48 144,136 176,136" fill="#475569"/>
+        <g transform="rotate(${angle} 160 54)">
+          <rect x="64" y="49" width="192" height="10" rx="5" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8"/>
+        </g>
+        <circle cx="160" cy="54" r="7" fill="#fde047" stroke="#b45309" stroke-width="2"/>
+        ${drawPan(leftItems, 72, leftY)}
+        ${drawPan(rightItems, 248, rightY)}
+      </svg>`;
+    }
+
+    function drawPictographSVG(rows, icon, keyVal, title) {
+      const rowH = 38;
+      const h = 68 + rows.length * rowH;
+      let body = '';
+      rows.forEach((r, idx) => {
+        const y = 44 + idx * rowH;
+        body += `<text x="16" y="${y + 23}" font-size="13" font-weight="800" fill="currentColor">${escHtml(r.label)}</text>`;
+        body += `<line x1="94" y1="${y + 34}" x2="344" y2="${y + 34}" stroke="#94a3b8" stroke-width="1" opacity="0.35"/>`;
+        for (let i = 0; i < r.count; i++) {
+          body += drawIconMini(icon, 114 + i * 31, y + 18, 11.5);
+        }
+      });
+      return `<svg viewBox="0 0 360 ${h}" width="370" role="img" aria-label="Pictograph chart">
+        <rect x="4" y="4" width="352" height="${h - 8}" rx="14" fill="rgba(148,163,184,0.10)" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="180" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">${escHtml(title)}</text>
+        <line x1="92" y1="38" x2="92" y2="${h - 32}" stroke="#64748b" stroke-width="1.8"/>
+        ${body}
+        <rect x="16" y="${h - 30}" width="328" height="22" rx="8" fill="rgba(37,99,235,0.10)"/>
+        ${drawIconMini(icon, 108, h - 19, 8)}
+        <text x="124" y="${h - 15}" font-size="12" font-weight="800" fill="currentColor">= ${keyVal} ${keyVal === 1 ? 'item' : 'items'}</text>
+      </svg>`;
+    }
+
+    function drawCubeStackSVG(heights) {
+      // heights: 2D array [row][col] from back to front, drawing simple isometric cubes
+      const tileW = 28, tileH = 15, cubeH = 22;
+      const originX = 160, originY = 128;
+      let cubes = '';
+      for (let r = 0; r < heights.length; r++) {
+        for (let c = 0; c < heights[r].length; c++) {
+          const hCount = heights[r][c];
+          for (let z = 0; z < hCount; z++) {
+            const x = originX + (c - r) * tileW;
+            const y = originY + (c + r) * tileH - z * cubeH;
+            cubes += `
+              <polygon points="${x},${y - cubeH} ${x + tileW},${y - cubeH + tileH} ${x},${y - cubeH + tileH * 2} ${x - tileW},${y - cubeH + tileH}" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="${x - tileW},${y - cubeH + tileH} ${x},${y - cubeH + tileH * 2} ${x},${y + tileH * 2} ${x - tileW},${y + tileH}" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.4" stroke-linejoin="round"/>
+              <polygon points="${x + tileW},${y - cubeH + tileH} ${x},${y - cubeH + tileH * 2} ${x},${y + tileH * 2} ${x + tileW},${y + tileH}" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.4" stroke-linejoin="round"/>`;
+          }
+        }
+      }
+      return `<svg viewBox="0 0 320 205" width="300" role="img" aria-label="3D stack of unit cubes">
+        <g transform="translate(0, -18)">${cubes}</g>
+      </svg>`;
+    }
+
+    function drawMascotSVG(size = 86) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle cx="50" cy="54" r="36" fill="#2563eb"/>
+        <ellipse cx="50" cy="64" rx="22" ry="20" fill="#dbeafe"/>
+        <polygon points="22,30 34,14 40,34" fill="#1d4ed8"/>
+        <polygon points="78,30 66,14 60,34" fill="#1d4ed8"/>
+        <circle cx="38" cy="48" r="11" fill="#ffffff"/>
+        <circle cx="62" cy="48" r="11" fill="#ffffff"/>
+        <circle cx="40" cy="49" r="5" fill="#0f172a"/>
+        <circle cx="64" cy="49" r="5" fill="#0f172a"/>
+        <circle cx="42" cy="47" r="1.8" fill="#ffffff"/>
+        <circle cx="66" cy="47" r="1.8" fill="#ffffff"/>
+        <polygon points="50,53 44,61 56,61" fill="#f59e0b" stroke="#b45309" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 36 86 Q 42 81 46 86" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 54 86 Q 58 81 64 86" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M 50 4L52.8 10L59 11L54.5 15.3L55.5 21.5L50 18.5L44.5 21.5L45.5 15.3L41 11L47.2 10L50 4Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+      </svg>`;
+    }
+
+    function drawBadgeIconSVG(kind, color) {
+      const icons = {
+        spark: `<path d="M12 2.5L14.8 8.3L21.2 9.2L16.6 13.7L17.7 20L12 17L6.3 20L7.4 13.7L2.8 9.2L9.2 8.3L12 2.5Z" fill="#fde047" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>`,
+        flame: `<path d="M12.5 2.5C12.5 2.5 18 7 18 12.4C18 16.5 15.2 20 11.8 20C8.4 20 5.8 17 5.8 13C5.8 10 7.6 7.8 8.8 7C8.8 7 8.6 9.3 10.3 10C10.3 10 9.6 6 12.5 2.5Z" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>`,
+        crown: `<path d="M4 17L6 7L12 12L18 7L20 17H4Z" fill="#fde047" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>`,
+        bolt: `<polygon points="13,2 4,14 11,14 10,22 20,10 13,10" fill="#fde047" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>`,
+        magnifier: `<circle cx="11" cy="11" r="6" fill="none" stroke="#ffffff" stroke-width="2.4"/><line x1="15.5" y1="15.5" x2="20" y2="20" stroke="#fde047" stroke-width="2.8" stroke-linecap="round"/>`,
+        abacus: `<rect x="4" y="5" width="16" height="14" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/><line x1="4" y1="10" x2="20" y2="10" stroke="#ffffff" stroke-width="1.6"/><line x1="4" y1="14.5" x2="20" y2="14.5" stroke="#ffffff" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="#fde047"/><circle cx="15" cy="14.5" r="1.8" fill="#fde047"/>`,
+        clock: `<circle cx="12" cy="12" r="8" fill="none" stroke="#ffffff" stroke-width="2.2"/><path d="M12 7.5V12L15 14" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>`,
+        diamond: `<polygon points="12,3 21,10 12,21 3,10" fill="#fde047" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>`,
+        flag: `<line x1="6" y1="3" x2="6" y2="21" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/><path d="M6 4H18L15 8.5L18 13H6" fill="#fde047" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>`,
+        trophy: `<path d="M7 4H17V10C17 13 14.8 15 12 15C9.2 15 7 13 7 10V4Z" fill="#fde047" stroke="#ffffff" stroke-width="1.3"/><path d="M12 15V19M8.5 19H15.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>`,
+        shield: `<path d="M12 3L19 6V11.5C19 16 15.8 19.3 12 21C8.2 19.3 5 16 5 11.5V6L12 3Z" fill="none" stroke="#ffffff" stroke-width="2"/><path d="M9 12L11.2 14.2L15.5 9.5" stroke="#fde047" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+        medal: `<circle cx="12" cy="14" r="6" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/><path d="M8 3L10.5 8.5M16 3L13.5 8.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>`
+      };
+      return `<svg width="42" height="42" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="11.5" fill="${color}" opacity="0.95"/>
+        ${icons[kind] || icons.spark}
+      </svg>`;
+    }
+
+    /* =====================================================================
+       4. PROCEDURAL SOF IMO QUESTION GENERATORS (Class 1 & Class 2)
+    ===================================================================== */
+    let qCounter = 1;
+    function wrapQ(grade, topicId, prompt, optsObj, hints, steps, svg = '', extra = {}) {
+      const topic = TOPIC_MAP[topicId];
+      const sec = SECTIONS[topic.section];
+      return {
+        id: `q_${Date.now().toString(36)}_${qCounter++}_${randInt(10,99)}`,
+        grade,
+        section: topic.section,
+        topicId,
+        topicName: topic.name,
+        marks: sec.marks,
+        prompt,
+        svg,
+        options: optsObj.options,
+        correctIndex: optsObj.correctIndex,
+        hints,
+        steps,
+        ...extra
+      };
+    }
+
+    /* ---------- LOGICAL REASONING ---------- */
+
+    function genPatterns(grade) {
+      if (Math.random() < 0.55) {
+        // Shape pattern
+        const shapePool = shuffle(['circle', 'square', 'triangle', 'star', 'heart', 'diamond', 'hexagon']);
+        const colorPool = shuffle(['red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'teal']);
+        const motifs = grade === 1 ? [[0, 1], [0, 0, 1], [0, 1, 2]] : [[0, 0, 1], [0, 1, 2], [0, 1, 1, 2]];
+        const motif = pick(motifs);
+        const totalShow = grade === 1 ? 6 : 7;
+        const seq = [];
+        for (let i = 0; i < totalShow; i++) {
+          const idx = motif[i % motif.length];
+          seq.push({ shape: shapePool[idx], color: colorPool[idx], name: `${colorPool[idx][0].toUpperCase() + colorPool[idx].slice(1)} ${SHAPE_LABEL[shapePool[idx]]}` });
+        }
+        const ansIdx = motif[totalShow % motif.length];
+        const answer = { shape: shapePool[ansIdx], color: colorPool[ansIdx], name: `${colorPool[ansIdx][0].toUpperCase() + colorPool[ansIdx].slice(1)} ${SHAPE_LABEL[shapePool[ansIdx]]}` };
+
+        let svgItems = '';
+        const boxW = 48;
+        const totalW = (totalShow + 1) * boxW + 24;
+        for (let i = 0; i < totalShow; i++) {
+          const cx = 36 + i * boxW;
+          svgItems += `<rect x="${cx - 21}" y="14" width="42" height="42" rx="10" fill="rgba(148,163,184,0.12)" stroke="#94a3b8" stroke-width="1.2"/>`;
+          svgItems += drawShape(seq[i].shape, cx, 35, 14, SHAPE_COLORS[seq[i].color]);
+        }
+        const qx = 36 + totalShow * boxW;
+        svgItems += `<rect x="${qx - 21}" y="14" width="42" height="42" rx="10" fill="rgba(245,158,11,0.18)" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>`;
+        svgItems += `<text x="${qx}" y="42" text-anchor="middle" font-size="22" font-weight="900" fill="#d97706">?</text>`;
+        const svg = `<svg viewBox="0 0 ${totalW} 72" width="${Math.min(440, totalW + 20)}" role="img" aria-label="Shape pattern sequence">${svgItems}</svg>`;
+
+        const allChoices = [];
+        for (let i = 0; i < 4; i++) {
+          allChoices.push(`${colorPool[i][0].toUpperCase() + colorPool[i].slice(1)} ${SHAPE_LABEL[shapePool[i]]}`);
+        }
+        const opts = makeOptions(answer.name, allChoices);
+        const unitText = motif.map(m => `${colorPool[m][0].toUpperCase() + colorPool[m].slice(1)} ${SHAPE_LABEL[shapePool[m]]}`).join(' → ');
+        return wrapQ(
+          grade, 'patterns',
+          'Which shape comes NEXT in this pattern?',
+          opts,
+          [
+            `Say the shape names out loud from left to right. Hear it repeat?`,
+            `Look at the repeating group of ${motif.length} shapes: ${unitText}.`
+          ],
+          [
+            `Find the repeating unit: <b>${unitText}</b> (${motif.length} shapes long).`,
+            `Check where the pattern stops at box #${totalShow}.`,
+            `The very next shape in the cycle is <b>${answer.name}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Number train pattern
+      const step = grade === 1 ? pick([2, 3, 4, 5, 10]) : pick([3, 4, 5, 6, 7, 8, 9, 10, -3, -4, -5]);
+      const start = step > 0
+        ? (grade === 1 ? randInt(1, 20) : randInt(10, 60))
+        : randInt(40, 80);
+      const seq = [0, 1, 2, 3, 4].map(i => start + i * step);
+      const hideIdx = grade === 1 ? 4 : pick([2, 3, 4]);
+      const ans = seq[hideIdx];
+
+      const carW = 66;
+      let cars = '';
+      seq.forEach((v, i) => {
+        const x = 14 + i * (carW + 10);
+        const isQ = i === hideIdx;
+        cars += `<rect x="${x}" y="18" width="${carW}" height="46" rx="12" fill="${isQ ? '#fef3c7' : '#dbeafe'}" stroke="${isQ ? '#d97706' : '#2563eb'}" stroke-width="2.2"/>`;
+        cars += `<text x="${x + carW / 2}" y="47" text-anchor="middle" font-size="18" font-weight="900" fill="${isQ ? '#b45309' : '#1e3a8a'}">${isQ ? '?' : v}</text>`;
+        cars += `<circle cx="${x + 15}" cy="68" r="6" fill="#334155"/><circle cx="${x + carW - 15}" cy="68" r="6" fill="#334155"/>`;
+        if (i < seq.length - 1) {
+          cars += `<line x1="${x + carW}" y1="45" x2="${x + carW + 10}" y2="45" stroke="#475569" stroke-width="3.5"/>`;
+        }
+      });
+      const svg = `<svg viewBox="0 0 396 82" width="400" role="img" aria-label="Number train pattern">${cars}</svg>`;
+      const dirWord = step > 0 ? `adds ${step}` : `subtracts ${Math.abs(step)}`;
+      const opts = makeOptions(ans, [ans + step, ans - step, ans + 1, ans - 1, ans + 2], { sortNumeric: true, minNum: 0 });
+      return wrapQ(
+        grade, 'patterns',
+        'Find the missing number on the pattern train!',
+        opts,
+        [
+          `Look at two neighboring train cars. How much do the numbers jump?`,
+          `Every car ${dirWord} from the car before it!`
+        ],
+        [
+          `Compare two neighbor cars: the rule is <b>${step > 0 ? '+' + step : step}</b> each step.`,
+          hideIdx > 0
+            ? `From ${seq[hideIdx - 1]}, ${step > 0 ? 'add ' + step : 'subtract ' + Math.abs(step)}: ${seq[hideIdx - 1]} ${step > 0 ? '+' : '−'} ${Math.abs(step)} = <b>${ans}</b>.`
+            : `Work backward from ${seq[hideIdx + 1]} to get <b>${ans}</b>.`
+        ],
+        svg
+      );
+    }
+
+    function genOddOne(grade) {
+      if (Math.random() < 0.5) {
+        // Visual odd one out by number of sides / curved vs straight
+        const straightShapes = [
+          { id: 'triangle', name: 'Triangle', sides: 3 },
+          { id: 'square', name: 'Square', sides: 4 },
+          { id: 'diamond', name: 'Diamond', sides: 4 },
+          { id: 'rect', name: 'Rectangle', sides: 4 },
+          { id: 'hexagon', name: 'Hexagon', sides: 6 }
+        ];
+        const curvedShapes = [
+          { id: 'circle', name: 'Circle' },
+          { id: 'oval', name: 'Oval' }
+        ];
+        let items, oddItem, reason;
+        if (Math.random() < 0.55) {
+          const base = shuffle(straightShapes).slice(0, 3);
+          const odd = pick(curvedShapes);
+          items = shuffle([...base, odd]);
+          oddItem = odd;
+          reason = `${odd.name} has curved edges, while the other 3 shapes have straight sides.`;
+        } else {
+          const fours = shuffle(straightShapes.filter(s => s.sides === 4)).slice(0, 3);
+          const odd = pick([{ id: 'triangle', name: 'Triangle' }, { id: 'circle', name: 'Circle' }, { id: 'hexagon', name: 'Hexagon' }]);
+          items = shuffle([...fours, odd]);
+          oddItem = odd;
+          reason = `${odd.name} does NOT have 4 sides, while the other 3 shapes all have 4 sides!`;
+        }
+        const colors = shuffle(['red', 'blue', 'green', 'purple']);
+        let svgBody = '';
+        items.forEach((it, idx) => {
+          const cx = 56 + idx * 92;
+          svgBody += `<rect x="${cx - 38}" y="12" width="76" height="76" rx="14" fill="rgba(148,163,184,0.12)" stroke="#94a3b8" stroke-width="1.5"/>`;
+          svgBody += drawShape(it.id, cx, 46, 20, SHAPE_COLORS[colors[idx]]);
+          svgBody += `<text x="${cx}" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">${it.name}</text>`;
+        });
+        const svg = `<svg viewBox="0 0 388 100" width="390" role="img" aria-label="Four shapes to compare">${svgBody}</svg>`;
+        const opts = makeOptions(oddItem.name, items.map(i => i.name));
+        return wrapQ(
+          grade, 'odd_one',
+          'Which shape is the ODD one out?',
+          opts,
+          [
+            `Look closely at the edges and corners of all 4 shapes.`,
+            `Count how many straight sides each shape has!`
+          ],
+          [
+            `Check every shape's sides carefully.`,
+            reason,
+            `So the odd one out is <b>${oddItem.name}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Ranking in a line!
+      const name = pick(KID_NAMES);
+      if (grade === 1) {
+        const total = randInt(5, 8);
+        const pos = randInt(2, total - 1);
+        const fromRight = total - pos + 1;
+        let lineSvg = '';
+        const gap = Math.min(44, 330 / total);
+        const sx = (360 - (total - 1) * gap) / 2;
+        for (let i = 1; i <= total; i++) {
+          const x = sx + (i - 1) * gap;
+          const isTarget = i === pos;
+          lineSvg += `<circle cx="${x}" cy="34" r="${isTarget ? 16 : 13}" fill="${isTarget ? '#e11d48' : '#3b82f6'}" stroke="#ffffff" stroke-width="2"/>`;
+          lineSvg += `<text x="${x}" y="39" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">${i}</text>`;
+          if (isTarget) {
+            lineSvg += `<text x="${x}" y="66" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">${name}</text>`;
+          }
+        }
+        lineSvg += `<text x="20" y="88" font-size="12" font-weight="700" fill="currentColor">← Left</text>`;
+        lineSvg += `<text x="340" y="88" text-anchor="end" font-size="12" font-weight="700" fill="currentColor">Right →</text>`;
+        const svg = `<svg viewBox="0 0 360 98" width="370" role="img" aria-label="Children standing in a line">${lineSvg}</svg>`;
+        const opts = makeOptions(ordinal(fromRight), [ordinal(fromRight - 1), ordinal(fromRight + 1), ordinal(pos), ordinal(total)].filter(x => parseInt(x) >= 1));
+        return wrapQ(
+          grade, 'odd_one',
+          `There are ${total} children in a line. ${name} is ${ordinal(pos)} from the LEFT. What is ${name}’s position from the RIGHT?`,
+          opts,
+          [
+            `Count starting from the Right end (circle #${total} is 1st from the right!).`,
+            `There are ${total - pos} kids to the right of ${name}.`
+          ],
+          [
+            `Count from the right: child #${total} is 1st, child #${total - 1} is 2nd, and so on.`,
+            `Quick trick: (${total} − ${pos}) + 1 = <b>${fromRight}</b>.`,
+            `So ${name} is <b>${ordinal(fromRight)}</b> from the right!`
+          ],
+          svg
+        );
+      }
+
+      // Grade 2: both-ends ranking
+      const fromFront = randInt(3, 8);
+      const fromBack = randInt(3, 8);
+      const total = fromFront + fromBack - 1;
+      const opts = makeOptions(total, [fromFront + fromBack, total - 1, total + 1, total + 2], { sortNumeric: true, minNum: 1 });
+      return wrapQ(
+        grade, 'odd_one',
+        `${name} is standing ${ordinal(fromFront)} from the front and ${ordinal(fromBack)} from the back in a queue. How many children are in the queue altogether?`,
+        opts,
+        [
+          `Be careful not to count ${name} twice!`,
+          `There are ${fromFront - 1} kids ahead of ${name} and ${fromBack - 1} kids behind ${name}.`
+        ],
+        [
+          `Kids ahead of ${name} = ${fromFront} − 1 = <b>${fromFront - 1}</b>.`,
+          `Kids behind ${name} = ${fromBack} − 1 = <b>${fromBack - 1}</b>.`,
+          `Total = ${fromFront - 1} + ${fromBack - 1} + 1 (${name}) = <b>${total} children</b>!`,
+          `Shortcut: ${fromFront} + ${fromBack} − 1 = ${total}.`
+        ]
+      );
+    }
+
+    function genSpatial(grade) {
+      if (grade === 2 && Math.random() < 0.45) {
+        // Count cubes in a 3D stack!
+        const rows = 2, cols = pick([2, 3]);
+        const heights = [];
+        let total = 0;
+        for (let r = 0; r < rows; r++) {
+          const row = [];
+          for (let c = 0; c < cols; c++) {
+            const h = r === 0 ? randInt(2, 3) : randInt(1, 2);
+            row.push(h);
+            total += h;
+          }
+          heights.push(row);
+        }
+        const svg = drawCubeStackSVG(heights);
+        const opts = makeOptions(total, [total - 1, total + 1, total + 2, total - 2], { sortNumeric: true, minNum: 2 });
+        return wrapQ(
+          grade, 'spatial',
+          'How many unit cubes are used to build this block stack? (Count the hidden cubes underneath too!)',
+          opts,
+          [
+            `Count each column tower from the floor up — some cubes hide behind the front ones.`,
+            `Back row towers have heights ${heights[0].join(' and ')}; front row has ${heights[1].join(' and ')}.`
+          ],
+          [
+            `Back row cubes: ${heights[0].join(' + ')} = <b>${heights[0].reduce((a,b)=>a+b,0)}</b>.`,
+            `Front row cubes: ${heights[1].join(' + ')} = <b>${heights[1].reduce((a,b)=>a+b,0)}</b>.`,
+            `Total unit cubes = <b>${total}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Robot / House exact shape counter!
+      const nTri = randInt(2, grade === 1 ? 4 : 5);
+      const nCir = randInt(2, grade === 1 ? 4 : 5);
+      const nSq = randInt(1, 3);
+      const targetKey = pick(['triangle', 'circle', 'square']);
+      const counts = { triangle: nTri, circle: nCir, square: nSq };
+      const ans = counts[targetKey];
+
+      // Build clean non-overlapping composite figure (robot/garden grid with guaranteed exact primitive count!)
+      const shapesList = shuffle([
+        ...Array(nTri).fill('triangle'),
+        ...Array(nCir).fill('circle'),
+        ...Array(nSq).fill('square')
+      ]);
+      const cols = 4;
+      const cellW = 70, cellH = 66;
+      const numRows = Math.ceil(shapesList.length / cols);
+      let drawn = '';
+      shapesList.forEach((sh, i) => {
+        const r = Math.floor(i / cols);
+        const c = i % cols;
+        const cx = 50 + c * cellW + randInt(-6, 6);
+        const cy = 42 + r * cellH + randInt(-5, 5);
+        const rad = randInt(16, 20);
+        const fill = sh === 'triangle' ? '#f59e0b' : sh === 'circle' ? '#3b82f6' : '#10b981';
+        drawn += drawShape(sh, cx, cy, rad, fill);
+      });
+      const svgH = 22 + numRows * cellH;
+      const svg = `<svg viewBox="0 0 320 ${svgH}" width="320" role="img" aria-label="Mixed shapes collage">
+        <rect x="6" y="6" width="308" height="${svgH - 12}" rx="16" fill="rgba(148,163,184,0.09)" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+        ${drawn}
+      </svg>`;
+      const targetLabel = targetKey === 'triangle' ? 'TRIANGLES' : targetKey === 'circle' ? 'CIRCLES' : 'SQUARES';
+      const opts = makeOptions(ans, [ans + 1, ans - 1, ans + 2, nTri + nCir].filter(x => x >= 0), { sortNumeric: true, minNum: 0 });
+      return wrapQ(
+        grade, 'spatial',
+        `Count carefully! How many ${targetLabel} are in the picture?`,
+        opts,
+        [
+          `Point to each row from top to bottom so you don’t miss any.`,
+          `Only count the shapes with ${targetKey === 'triangle' ? '3 sides' : targetKey === 'circle' ? 'curved round edges' : '4 equal sides'}!`
+        ],
+        [
+          `We see ${nTri} triangles, ${nCir} circles, and ${nSq} squares.`,
+          `Counting only ${targetLabel.toLowerCase()} gives <b>${ans}</b>!`
+        ],
+        svg
+      );
+    }
+
+    function genAnalogies(grade) {
+      if (Math.random() < 0.5) {
+        // Day of week / calendar puzzle
+        const dIdx = randInt(0, 6);
+        if (grade === 1) {
+          const offset = pick([-2, -1, 1, 2, 3]);
+          const qWord = offset === 1 ? 'tomorrow' : offset === 2 ? 'the day after tomorrow' : offset === -1 ? 'yesterday' : offset === -2 ? 'two days ago' : '3 days from today';
+          const ansIdx = (dIdx + offset + 7) % 7;
+          const opts = makeOptions(DAYS[ansIdx], [DAYS[(ansIdx + 1) % 7], DAYS[(ansIdx + 6) % 7], DAYS[(dIdx + 2) % 7], DAYS[dIdx]]);
+          return wrapQ(
+            grade, 'analogies',
+            `If TODAY is ${DAYS[dIdx]}, what day is ${qWord}?`,
+            opts,
+            [
+              `Recite the days in order: Mon, Tue, Wed, Thu, Fri, Sat, Sun.`,
+              `Move ${Math.abs(offset)} ${offset > 0 ? 'step(s) FORWARD' : 'step(s) BACKWARD'} from ${DAYS[dIdx]}.`
+            ],
+            [
+              `Start at <b>${DAYS[dIdx]}</b>.`,
+              `Move ${Math.abs(offset)} day(s) ${offset > 0 ? 'forward' : 'backward'}.`,
+              `You land on <b>${DAYS[ansIdx]}</b>!`
+            ]
+          );
+        }
+        // Grade 2 calendar date jump
+        const date1 = randInt(2, 10);
+        const jump = randInt(5, 14);
+        const date2 = date1 + jump;
+        const ansIdx = (dIdx + jump) % 7;
+        const opts = makeOptions(DAYS[ansIdx], [DAYS[(ansIdx + 1) % 7], DAYS[(ansIdx + 6) % 7], DAYS[(ansIdx + 2) % 7]]);
+        return wrapQ(
+          grade, 'analogies',
+          `On a calendar, the ${ordinal(date1)} of the month is a ${DAYS[dIdx]}. What day of the week is the ${ordinal(date2)}?`,
+          opts,
+          [
+            `Every 7 days is the exact SAME day of the week!`,
+            `How many days after the ${ordinal(date1)} is the ${ordinal(date2)}? (${date2} − ${date1} = ${jump} days)`
+          ],
+          [
+            `Days from ${ordinal(date1)} to ${ordinal(date2)} = ${date2} − ${date1} = <b>${jump} days</b>.`,
+            `Since 7 days make 1 full week, ${jump} days = ${Math.floor(jump / 7)} week(s) and <b>${jump % 7} extra day(s)</b>.`,
+            `Count ${jump % 7} day(s) after ${DAYS[dIdx]} → <b>${DAYS[ansIdx]}</b>!`
+          ]
+        );
+      }
+
+      // Height / order comparison
+      const [n1, n2, n3] = shuffle(KID_NAMES).slice(0, 3);
+      const qAsk = pick(['tallest', 'shortest']);
+      const ans = qAsk === 'tallest' ? n1 : n3;
+      const clueOrder = Math.random() < 0.5
+        ? `${n1} is taller than ${n2}. ${n2} is taller than ${n3}.`
+        : `${n3} is shorter than ${n2}. ${n1} is taller than ${n2}.`;
+      const opts = makeOptions(ans, [n1, n2, n3, 'Cannot tell']);
+      return wrapQ(
+        grade, 'analogies',
+        `${clueOrder} Who is the ${qAsk.toUpperCase()}?`,
+        opts,
+        [
+          `Draw or imagine them standing in order from tallest to shortest.`,
+          `Who is in the middle? ${n2} is between ${n1} and ${n3}.`
+        ],
+        [
+          `Put them in height order (tallest → shortest): <b>${n1} &gt; ${n2} &gt; ${n3}</b>.`,
+          `The ${qAsk} child is <b>${ans}</b>!`
+        ]
+      );
+    }
+
+    /* ---------- MATHEMATICAL REASONING ---------- */
+
+    function genNumbers(grade) {
+      if (grade === 1) {
+        if (Math.random() < 0.65) {
+          const tens = randInt(1, 8);
+          const ones = randInt(1, 9);
+          const val = tens * 10 + ones;
+          const svg = drawAbacusSVG([tens, ones], ['T (Tens)', 'O (Ones)']);
+          const opts = makeOptions(val, [ones * 10 + tens, val + 10, val - 10, val + 1, tens + ones], { sortNumeric: true, minNum: 1 });
+          return wrapQ(
+            grade, 'numbers',
+            'What number is shown on this abacus?',
+            opts,
+            [
+              `Count the blue beads on the T (Tens) rod, then the green beads on the O (Ones) rod.`,
+              `There are ${tens} tens (= ${tens * 10}) and ${ones} ones.`
+            ],
+            [
+              `Tens rod (T): <b>${tens}</b> beads = ${tens * 10}.`,
+              `Ones rod (O): <b>${ones}</b> beads = ${ones}.`,
+              `Add them together: ${tens * 10} + ${ones} = <b>${val}</b>!`
+            ],
+            svg
+          );
+        }
+        // Form largest/smallest 2-digit number from 2 digits
+        const d1 = randInt(1, 6);
+        let d2 = randInt(d1 + 1, 9);
+        const mode = pick(['biggest', 'smallest']);
+        const ans = mode === 'biggest' ? d2 * 10 + d1 : d1 * 10 + d2;
+        const opts = makeOptions(ans, [d1 * 10 + d2, d2 * 10 + d1, d1 * 10 + d1, d2 * 10 + d2], { sortNumeric: true, minNum: 10 });
+        return wrapQ(
+          grade, 'numbers',
+          `Using the digits ${d1} and ${d2} (each once), what is the ${mode.toUpperCase()} 2-digit number you can make?`,
+          opts,
+          [
+            `The Tens place matters more than the Ones place!`,
+            `To make the ${mode} number, put the ${mode === 'biggest' ? 'larger' : 'smaller'} digit in the Tens place.`
+          ],
+          [
+            `We have two digits: <b>${d1}</b> and <b>${d2}</b>.`,
+            `Put ${mode === 'biggest' ? d2 : d1} in the Tens place and ${mode === 'biggest' ? d1 : d2} in the Ones place.`,
+            `That gives <b>${ans}</b>!`
+          ]
+        );
+      }
+
+      // Grade 2: 3-digit abacus OR place value difference
+      if (Math.random() < 0.6) {
+        const h = randInt(1, 7);
+        const t = randInt(0, 8);
+        const o = randInt(1, 9);
+        const val = h * 100 + t * 10 + o;
+        const svg = drawAbacusSVG([h, t, o], ['H', 'T', 'O']);
+        const opts = makeOptions(val, [h * 100 + o * 10 + t, t * 100 + h * 10 + o, val + 10, val + 100], { sortNumeric: true, minNum: 100 });
+        return wrapQ(
+          grade, 'numbers',
+          'Read the 3-digit number shown on the abacus!',
+          opts,
+          [
+            `Count each rod carefully: Hundreds (red), Tens (blue), Ones (green).`,
+            `Watch out for empty rods — they mean 0!`
+          ],
+          [
+            `Hundreds (H) = <b>${h}</b> → ${h * 100}.`,
+            `Tens (T) = <b>${t}</b> → ${t * 10}.`,
+            `Ones (O) = <b>${o}</b> → ${o}.`,
+            `${h * 100} + ${t * 10} + ${o} = <b>${val}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Place value question
+      const h = randInt(2, 9);
+      const t = randInt(1, 8);
+      const o = randInt(1, 9);
+      const num = h * 100 + t * 10 + o;
+      const askTens = Math.random() < 0.5;
+      if (askTens) {
+        const ans = t * 10 - t;
+        const opts = makeOptions(ans, [t * 10, t * 10 + t, t, h * 100 - h], { sortNumeric: true, minNum: 0 });
+        return wrapQ(
+          grade, 'numbers',
+          `In the number ${num}, what is the difference between the PLACE value and the FACE value of the digit ${t}?`,
+          opts,
+          [
+            `Face value of ${t} is just ${t}.`,
+            `Place value depends on where it sits: ${t} is in the Tens place!`
+          ],
+          [
+            `Place value of ${t} = ${t} tens = <b>${t * 10}</b>.`,
+            `Face value of ${t} = <b>${t}</b>.`,
+            `Difference = ${t * 10} − ${t} = <b>${ans}</b>!`
+          ]
+        );
+      }
+      const digits = shuffle([0, randInt(1, 4), randInt(5, 9)]);
+      const sorted = digits.slice().sort((a, b) => a - b);
+      // Smallest 3-digit number (cannot start with 0!)
+      const ans = sorted[1] * 100 + 0 * 10 + sorted[2];
+      const opts = makeOptions(ans, [sorted[1] * 100 + sorted[2] * 10, sorted[2] * 100 + sorted[1] * 10, sorted[2] * 100 + sorted[1], sorted[1] * 10 + sorted[2]], { sortNumeric: true, minNum: 10 });
+      return wrapQ(
+        grade, 'numbers',
+        `What is the SMALLEST 3-digit number you can form using the digits ${digits.join(', ')} (each once)?`,
+        opts,
+        [
+          `A 3-digit number cannot start with 0!`,
+          `Put the smallest NON-ZERO digit (${sorted[1]}) in the Hundreds place, then 0 in the Tens place.`
+        ],
+        [
+          `Order the digits: ${sorted.join(' < ')}.`,
+          `Since 0 cannot be first, start with <b>${sorted[1]}</b>.`,
+          `Put <b>0</b> in the Tens place and <b>${sorted[2]}</b> in the Ones place → <b>${ans}</b>!`
+        ]
+      );
+    }
+
+    function genAddSub(grade) {
+      if (grade === 1) {
+        if (Math.random() < 0.55) {
+          // Number line jump!
+          const isAdd = Math.random() < 0.55;
+          const start = isAdd ? randInt(3, 12) : randInt(10, 18);
+          const delta = isAdd ? randInt(3, 7) : -randInt(3, 8);
+          const endVal = start + delta;
+          const nlStart = Math.max(0, Math.min(start, endVal) - 2);
+          const nlEnd = Math.max(start, endVal) + 2;
+          const svg = drawNumberLineSVG(nlStart, nlEnd, 1, start, delta, true);
+          const opts = makeOptions(endVal, [endVal + 1, endVal - 1, endVal + 2, start - delta], { sortNumeric: true, minNum: 0 });
+          return wrapQ(
+            grade, 'add_sub',
+            `Start at ${start} on the number line and jump ${delta > 0 ? delta + ' forward (+' + delta + ')' : Math.abs(delta) + ' backward (−' + Math.abs(delta) + ')'}. Where do you land?`,
+            opts,
+            [
+              `Jumping ${delta > 0 ? 'RIGHT adds' : 'LEFT subtracts'}!`,
+              `Count ${Math.abs(delta)} tick marks from ${start} going ${delta > 0 ? 'right' : 'left'}.`
+            ],
+            [
+              `Start at the blue dot on <b>${start}</b>.`,
+              `Move <b>${Math.abs(delta)}</b> steps ${delta > 0 ? 'right (add)' : 'left (subtract)'}: ${start} ${delta > 0 ? '+' : '−'} ${Math.abs(delta)} = <b>${endVal}</b>!`
+            ],
+            svg
+          );
+        }
+        // Missing addend
+        const a = randInt(5, 13);
+        const total = a + randInt(4, 9);
+        const ans = total - a;
+        const opts = makeOptions(ans, [ans + 1, ans - 1, total + a, ans + 2], { sortNumeric: true, minNum: 0 });
+        return wrapQ(
+          grade, 'add_sub',
+          `Find the missing number: ${a} + ? = ${total}`,
+          opts,
+          [
+            `How many steps from ${a} up to ${total}?`,
+            `Try subtracting: ${total} − ${a}.`
+          ],
+          [
+            `We need a number that joins with ${a} to make ${total}.`,
+            `${total} − ${a} = <b>${ans}</b>.`,
+            `Check: ${a} + ${ans} = ${total} ✓!`
+          ]
+        );
+      }
+
+      // Grade 2: 2-digit regrouping or missing number
+      if (Math.random() < 0.5) {
+        const a = randInt(26, 68);
+        const b = randInt(15, 29);
+        const isAdd = Math.random() < 0.55;
+        const big = Math.max(a, b);
+        const small = Math.min(a, b);
+        const ans = isAdd ? big + small : big - small;
+        const opts = makeOptions(ans, [ans + 10, ans - 10, ans + 1, ans - 1, isAdd ? big - small : big + small], { sortNumeric: true, minNum: 0 });
+        return wrapQ(
+          grade, 'add_sub',
+          `Solve carefully: ${big} ${isAdd ? '+' : '−'} ${small} = ?`,
+          opts,
+          [
+            `Split ${small} into Tens (${Math.floor(small/10)*10}) and Ones (${small % 10})!`,
+            isAdd ? `Add the tens first: ${big} + ${Math.floor(small/10)*10} = ${big + Math.floor(small/10)*10}.` : `Subtract the tens first: ${big} − ${Math.floor(small/10)*10} = ${big - Math.floor(small/10)*10}.`
+          ],
+          [
+            `Break ${small} into ${Math.floor(small/10)*10} + ${small % 10}.`,
+            isAdd
+              ? `${big} + ${Math.floor(small/10)*10} = ${big + Math.floor(small/10)*10}, then + ${small % 10} = <b>${ans}</b>.`
+              : `${big} − ${Math.floor(small/10)*10} = ${big - Math.floor(small/10)*10}, then − ${small % 10} = <b>${ans}</b>.`
+          ]
+        );
+      }
+      // Missing number in 2-digit sum
+      const ans = randInt(18, 49);
+      const known = randInt(16, 45);
+      const total = ans + known;
+      const opts = makeOptions(ans, [ans + 10, ans - 10, ans + 1, ans - 1, total + known], { sortNumeric: true, minNum: 1 });
+      return wrapQ(
+        grade, 'add_sub',
+        `Fill in the blank box:  ☐ + ${known} = ${total}`,
+        opts,
+        [
+          `Think of the opposite of adding ${known}!`,
+          `Subtract ${known} from ${total}.`
+        ],
+        [
+          `To find the missing number, do ${total} − ${known}.`,
+          `${total} − ${known} = <b>${ans}</b>.`,
+          `Check: ${ans} + ${known} = ${total} ✓!`
+        ]
+      );
+    }
+
+    function genGeometryMeasure(grade) {
+      if (Math.random() < 0.58) {
+        // Ruler SVG! Grade 1 starts at 0 (or occasionally 1), Grade 2 starts at non-zero (classic IMO trap!)
+        const startCm = grade === 1 ? (Math.random() < 0.7 ? 0 : 1) : randInt(2, 5);
+        const lenCm = randInt(4, grade === 1 ? 8 : 7);
+        const endCm = startCm + lenCm;
+        const obj = pick(['pencil', 'crayon']);
+        const svg = drawRulerSVG(startCm, endCm, obj);
+        const opts = makeOptions(lenCm, [endCm, lenCm + 1, lenCm - 1, endCm + startCm], { sortNumeric: true, minNum: 1, unit: ' cm' });
+        return wrapQ(
+          grade, 'geometry_measure',
+          `What is the length of this ${obj}?`,
+          opts,
+          [
+            `Look at BOTH ends of the ${obj} on the ruler!`,
+            startCm === 0 ? `It starts at 0 cm and ends at ${endCm} cm.` : `It starts at ${startCm} cm (NOT 0!) and ends at ${endCm} cm.`
+          ],
+          [
+            `Starting mark = <b>${startCm} cm</b>.`,
+            `Ending mark = <b>${endCm} cm</b>.`,
+            `Length = ${endCm} − ${startCm} = <b>${lenCm} cm</b>!`
+          ],
+          svg
+        );
+      }
+
+      if (grade === 1) {
+        // Simple balance scale comparison
+        const heavy = pick(['apple', 'mango', 'cupcake']);
+        const marbles = randInt(3, 6);
+        const svg = drawBalanceSVG([heavy], Array(marbles).fill('marble'), 0);
+        const count = pick([2, 3]);
+        const ans = marbles * count;
+        const opts = makeOptions(ans, [ans + 1, ans - 1, marbles + count, ans + 2], { sortNumeric: true, minNum: 1, unit: ' marbles' });
+        return wrapQ(
+          grade, 'geometry_measure',
+          `The scale is balanced! How many marbles weigh the same as ${count} ${heavy}s?`,
+          opts,
+          [
+            `1 ${heavy} balances with ${marbles} marbles.`,
+            `Add ${marbles} together ${count} times!`
+          ],
+          [
+            `From the scale: 1 ${heavy} = <b>${marbles} marbles</b>.`,
+            `For ${count} ${heavy}s: ${Array(count).fill(marbles).join(' + ')} = <b>${ans} marbles</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Grade 2: 3D solid shapes properties
+      const solids = [
+        { name: 'Cube', faces: 6, edges: 12, vertices: 8 },
+        { name: 'Cuboid', faces: 6, edges: 12, vertices: 8 },
+        { name: 'Cylinder', faces: 3, edges: 2, vertices: 0 },
+        { name: 'Cone', faces: 2, edges: 1, vertices: 1 },
+        { name: 'Sphere', faces: 1, edges: 0, vertices: 0 }
+      ];
+      const s = pick(solids);
+      const prop = pick(['faces', 'edges', 'vertices']);
+      const ans = s[prop];
+      const opts = makeOptions(ans, [0, 1, 2, 3, 4, 6, 8, 12], { sortNumeric: true, minNum: 0 });
+      const propDesc = prop === 'faces' ? 'faces (flat or curved surfaces)' : prop === 'edges' ? 'edges (lines where faces meet)' : 'corners (vertices)';
+      return wrapQ(
+        grade, 'geometry_measure',
+        `How many ${propDesc} does a ${s.name.toUpperCase()} have?`,
+        opts,
+        [
+          `Picture a real ${s.name.toLowerCase()} (${s.name === 'Cube' ? 'dice box' : s.name === 'Cuboid' ? 'matchbox/book' : s.name === 'Cylinder' ? 'juice can' : s.name === 'Cone' ? 'party hat' : 'football'}).`,
+          `Run your finger along its ${prop} in your mind!`
+        ],
+        [
+          `A <b>${s.name}</b> has:`,
+          `• ${s.faces} face(s), ${s.edges} edge(s), and ${s.vertices} corner(s)/vertex(es).`,
+          `So the answer is <b>${ans}</b>!`
+        ]
+      );
+    }
+
+    function genMultData(grade) {
+      if (Math.random() < 0.62) {
+        // Pictograph!
+        const items = ['Mon', 'Tue', 'Wed', 'Thu'];
+        const icon = pick(['apple', 'mango', 'star', 'cupcake', 'ball']);
+        const keyVal = grade === 1 ? 1 : pick([2, 5]);
+        const rows = items.map(l => ({ label: l, count: randInt(1, 6) }));
+        const svg = drawPictographSVG(rows, icon, keyVal, `${icon[0].toUpperCase() + icon.slice(1)}s Collected`);
+        const askSum = grade === 2 && Math.random() < 0.5;
+        if (askSum) {
+          const i1 = randInt(0, 1), i2 = randInt(2, 3);
+          const ans = (rows[i1].count + rows[i2].count) * keyVal;
+          const opts = makeOptions(ans, [rows[i1].count + rows[i2].count, ans + keyVal, ans - keyVal, ans + 2], { sortNumeric: true, minNum: 1 });
+          return wrapQ(
+            grade, 'mult_data',
+            `Using the key (1 picture = ${keyVal}), how many ${icon}s were collected on ${rows[i1].label} and ${rows[i2].label} ALTOGETHER?`,
+            opts,
+            [
+              `Remember the key! Each picture counts as ${keyVal}, NOT 1!`,
+              `${rows[i1].label} has ${rows[i1].count} pictures, and ${rows[i2].label} has ${rows[i2].count} pictures.`
+            ],
+            [
+              `${rows[i1].label}: ${rows[i1].count} × ${keyVal} = <b>${rows[i1].count * keyVal}</b>.`,
+              `${rows[i2].label}: ${rows[i2].count} × ${keyVal} = <b>${rows[i2].count * keyVal}</b>.`,
+              `Total = ${rows[i1].count * keyVal} + ${rows[i2].count * keyVal} = <b>${ans}</b>!`
+            ],
+            svg
+          );
+        }
+        const pickIdx = randInt(0, 3);
+        const ans = rows[pickIdx].count * keyVal;
+        const opts = makeOptions(ans, [rows[pickIdx].count, ans + keyVal, ans - keyVal, ans + 2 * keyVal].filter(x => x > 0), { sortNumeric: true, minNum: 1 });
+        return wrapQ(
+          grade, 'mult_data',
+          `Look at the pictograph key. How many ${icon}s were collected on ${rows[pickIdx].label}?`,
+          opts,
+          [
+            `Count the pictures in the ${rows[pickIdx].label} row.`,
+            keyVal === 1 ? `Each picture stands for 1.` : `Multiply the picture count by the key (${keyVal})!`
+          ],
+          [
+            `The ${rows[pickIdx].label} row shows <b>${rows[pickIdx].count}</b> pictures.`,
+            keyVal === 1
+              ? `1 picture = 1 item, so the answer is <b>${ans}</b>!`
+              : `Each picture = ${keyVal}, so ${rows[pickIdx].count} × ${keyVal} = <b>${ans}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Equal groups / repeated addition
+      const groups = randInt(grade === 1 ? 2 : 3, grade === 1 ? 4 : 6);
+      const perGroup = randInt(2, grade === 1 ? 4 : 5);
+      const ans = groups * perGroup;
+      const obj = pick(['balloon', 'star', 'apple', 'marble']);
+      let grpSvg = '';
+      for (let g = 0; g < groups; g++) {
+        const gx = 16 + g * 60;
+        grpSvg += `<rect x="${gx}" y="12" width="52" height="58" rx="12" fill="rgba(59,130,246,0.10)" stroke="#3b82f6" stroke-width="1.8"/>`;
+        for (let k = 0; k < perGroup; k++) {
+          const col = k % 2;
+          const row = Math.floor(k / 2);
+          const ox = perGroup === 1 ? gx + 26 : gx + 17 + col * 18;
+          const oy = perGroup <= 2 ? 41 : 29 + row * 19 - (perGroup === 3 && k === 2 ? 0 : 0);
+          grpSvg += drawIconMini(obj, ox, oy, 7.5);
+        }
+      }
+      const w = Math.max(160, 24 + groups * 60);
+      const svg = `<svg viewBox="0 0 ${w} 80" width="${Math.min(400, w + 10)}" role="img" aria-label="Equal groups of items">${grpSvg}</svg>`;
+      const opts = makeOptions(ans, [groups + perGroup, ans + perGroup, ans - perGroup, ans + 1], { sortNumeric: true, minNum: 2 });
+      return wrapQ(
+        grade, 'mult_data',
+        `There are ${groups} boxes with ${perGroup} ${obj}s in each box. How many ${obj}s in total?`,
+        opts,
+        [
+          `Add ${perGroup} together ${groups} times!`,
+          `Repeated addition: ${Array(groups).fill(perGroup).join(' + ')}.`
+        ],
+        [
+          `${groups} groups of ${perGroup} = ${groups} × ${perGroup}.`,
+          `${Array(groups).fill(perGroup).join(' + ')} = <b>${ans}</b>!`
+        ],
+        svg
+      );
+    }
+
+    /* ---------- EVERYDAY MATHEMATICS ---------- */
+
+    function genMoney(grade) {
+      if (Math.random() < 0.6) {
+        // Count the coins and notes!
+        const items = grade === 1
+          ? [pick([10, 20]), pick([5, 10]), pick([1, 2, 5]), ...(Math.random() < 0.5 ? [pick([1, 2, 5])] : [])]
+          : [pick([50, 100]), pick([20, 50]), pick([10, 20]), pick([2, 5]), pick([1, 2, 5])];
+        items.sort((a, b) => b - a);
+        const total = items.reduce((s, x) => s + x, 0);
+        const svg = drawMoneySVG(items);
+        const opts = makeOptions(total, [total + 5, total - 5, total + 10, total + 2, total - 2].filter(x => x > 0), { sortNumeric: true, minNum: 1 });
+        opts.options = opts.options.map(v => `₹${v}`);
+        return wrapQ(
+          grade, 'money',
+          'How much Indian money is shown altogether?',
+          opts,
+          [
+            `Start with the BIGGEST note/coin first, then add the smaller ones!`,
+            `First add the notes, then count up with the coins.`
+          ],
+          [
+            `List the money from biggest to smallest: ${items.map(x => '₹' + x).join(' + ')}.`,
+            `Add step by step → <b>₹${total}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Change from shopping!
+      const paid = grade === 1 ? pick([20, 50]) : pick([100, 200]);
+      const cost1 = grade === 1 ? randInt(6, 15) : randInt(25, 65);
+      const cost2 = grade === 1 ? 0 : randInt(15, Math.min(45, paid - cost1 - 5));
+      const totalCost = cost1 + cost2;
+      const change = paid - totalCost;
+      const name = pick(KID_NAMES);
+      const prompt = cost2 === 0
+        ? `${name} buys a toy car for ₹${cost1} and gives a ₹${paid} note to the shopkeeper. How much change should ${name} get back?`
+        : `${name} buys a storybook for ₹${cost1} and crayons for ₹${cost2}. ${name} pays with a ₹${paid} note. How much change comes back?`;
+      const optsRaw = makeOptions(change, [change + 5, change - 5, change + 10, totalCost, change + 1].filter(x => x >= 0), { sortNumeric: true, minNum: 0 });
+      optsRaw.options = optsRaw.options.map(v => `₹${v}`);
+      return wrapQ(
+        grade, 'money',
+        prompt,
+        optsRaw,
+        [
+          cost2 === 0 ? `Change = Money given − Cost of toy.` : `First add the two prices: ₹${cost1} + ₹${cost2} = ₹${totalCost}.`,
+          `Now subtract ₹${totalCost} from ₹${paid}.`
+        ],
+        cost2 === 0
+          ? [`Money paid = ₹${paid}, Cost = ₹${cost1}.`, `Change = ₹${paid} − ₹${cost1} = <b>₹${change}</b>!`]
+          : [`Total bill = ₹${cost1} + ₹${cost2} = <b>₹${totalCost}</b>.`, `Change = ₹${paid} − ₹${totalCost} = <b>₹${change}</b>!`]
+      );
+    }
+
+    function genTime(grade) {
+      const hour = randInt(1, 12);
+      const mins = grade === 1 ? pick([0, 30]) : pick([0, 15, 30, 45, 5, 20, 40, 50]);
+      const fmtClock = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+      const correct = fmtClock(hour, mins);
+
+      if (Math.random() < 0.72) {
+        const svg = drawClockSVG(hour, mins);
+        const wrong1 = fmtClock(hour === 12 ? 1 : hour + 1, mins);
+        const wrong2 = fmtClock(hour === 1 ? 12 : hour - 1, mins);
+        const wrong3 = fmtClock(hour, (mins + 30) % 60);
+        const wrong4 = fmtClock(Math.max(1, Math.min(12, Math.floor(mins / 5) || 12)), (hour * 5) % 60);
+        const opts = makeOptions(correct, [wrong1, wrong2, wrong3, wrong4]);
+        return wrapQ(
+          grade, 'time',
+          'What time does this clock show?',
+          opts,
+          [
+            `The SHORT red hand points to the hour. The LONG blue hand points to the minutes!`,
+            `Count by 5s around the clock for the blue minute hand (${mins / 5} × 5 = ${mins}).`
+          ],
+          [
+            `Short red (hour) hand is ${mins === 0 ? `pointing at <b>${hour}</b>` : `past <b>${hour}</b> (heading toward ${hour === 12 ? 1 : hour + 1})`}.`,
+            `Long blue (minute) hand points to <b>${mins === 0 ? 12 : mins / 5}</b> → ${mins / 5} × 5 = <b>${String(mins).padStart(2, '0')} minutes</b>.`,
+            `So the time is <b>${correct}</b>!`
+          ],
+          svg
+        );
+      }
+
+      // Elapsed time word problem
+      const startH = randInt(2, 7);
+      const startM = grade === 1 ? 0 : pick([0, 15, 30]);
+      const durMin = grade === 1 ? pick([60, 120]) : pick([30, 45, 60, 90]);
+      const totM = startH * 60 + startM + durMin;
+      const endH = Math.floor(totM / 60) > 12 ? Math.floor(totM / 60) - 12 : Math.floor(totM / 60);
+      const endM = totM % 60;
+      const ans = fmtClock(endH, endM);
+      const durText = durMin === 60 ? '1 hour' : durMin === 120 ? '2 hours' : durMin === 90 ? '1 hour 30 minutes' : `${durMin} minutes`;
+      const name = pick(KID_NAMES);
+      const opts = makeOptions(ans, [fmtClock(endH, (endM + 30) % 60), fmtClock(endH === 12 ? 1 : endH + 1, endM), fmtClock(startH, endM)]);
+      return wrapQ(
+        grade, 'time',
+        `${name} starts drawing at ${fmtClock(startH, startM)} and finishes after ${durText}. What time does ${name} finish?`,
+        opts,
+        [
+          `Add ${durText} to ${fmtClock(startH, startM)}.`,
+          `Remember: 60 minutes make 1 full hour!`
+        ],
+        [
+          `Start time: <b>${fmtClock(startH, startM)}</b>.`,
+          `Add <b>${durText}</b>.`,
+          `Finish time = <b>${ans}</b>!`
+        ]
+      );
+    }
+
+    function genWordProblems(grade) {
+      const name = pick(KID_NAMES);
+      const other = pick(KID_NAMES.filter(n => n !== name));
+      if (grade === 1) {
+        const type = randInt(0, 2);
+        if (type === 0) {
+          const a = randInt(6, 14), b = randInt(4, 12);
+          const ans = a + b;
+          const opts = makeOptions(ans, [ans + 1, ans - 1, Math.abs(a - b), ans + 2], { sortNumeric: true, minNum: 1 });
+          return wrapQ(grade, 'word_problems',
+            `${name} has ${a} red marbles and ${b} blue marbles. How many marbles does ${name} have altogether?`,
+            opts,
+            [`"Altogether" means we should ADD the two groups.`, `Count up ${b} more starting from ${a}.`],
+            [`Red marbles = ${a}, Blue marbles = ${b}.`, `Total = ${a} + ${b} = <b>${ans} marbles</b>!`]
+          );
+        }
+        if (type === 1) {
+          const start = randInt(13, 25), eaten = randInt(4, 9);
+          const ans = start - eaten;
+          const opts = makeOptions(ans, [ans + 1, ans - 1, start + eaten, ans + 2], { sortNumeric: true, minNum: 1 });
+          return wrapQ(grade, 'word_problems',
+            `There were ${start} laddoos on a tray. ${name}’s family ate ${eaten} of them. How many laddoos are LEFT?`,
+            opts,
+            [`"Left" means some were taken away — subtract!`, `Do ${start} − ${eaten}.`],
+            [`Started with ${start} laddoos, ate ${eaten}.`, `Left = ${start} − ${eaten} = <b>${ans} laddoos</b>!`]
+          );
+        }
+        const a = randInt(12, 20), diff = randInt(3, 7);
+        const b = a - diff;
+        const opts = makeOptions(diff, [diff + 1, diff - 1, a + b, diff + 2], { sortNumeric: true, minNum: 1 });
+        return wrapQ(grade, 'word_problems',
+          `${name} collected ${a} stickers and ${other} collected ${b} stickers. How many MORE stickers does ${name} have?`,
+          opts,
+          [`"How many more" means find the DIFFERENCE between the two numbers.`, `Subtract the smaller number from the bigger number.`],
+          [`${name}: ${a} stickers. ${other}: ${b} stickers.`, `Difference = ${a} − ${b} = <b>${diff} more stickers</b>!`]
+        );
+      }
+
+      // Grade 2: 2-step or sharing
+      if (Math.random() < 0.5) {
+        const start = randInt(18, 40), got = randInt(10, 22), gave = randInt(8, 18);
+        const ans = start + got - gave;
+        const opts = makeOptions(ans, [start + got, ans + 2, ans - 2, start - got + gave].filter(x => x > 0), { sortNumeric: true, minNum: 1 });
+        return wrapQ(grade, 'word_problems',
+          `${name} had ${start} storybooks. ${name} got ${got} more for a birthday, then gifted ${gave} books to ${other}. How many books does ${name} have now?`,
+          opts,
+          [`Do this in 2 easy steps: first add the birthday books, then subtract the gifted books.`, `Step 1: ${start} + ${got} = ${start + got}.`],
+          [`Step 1 (got more): ${start} + ${got} = <b>${start + got}</b> books.`, `Step 2 (gifted away): ${start + got} − ${gave} = <b>${ans} books</b>!`]
+        );
+      }
+      const perKid = randInt(3, 7), kids = randInt(3, 6), extra = randInt(1, 3);
+      const total = perKid * kids + extra;
+      const opts = makeOptions(extra, [extra + 1, Math.max(0, extra - 1), perKid, kids], { sortNumeric: true, minNum: 0 });
+      return wrapQ(grade, 'word_problems',
+        `${name} has ${total} mangoes and wants to pack them equally into ${kids} baskets (${perKid} in each). How many mangoes will be LEFT OVER?`,
+        opts,
+        [`First find out how many mangoes fit inside the ${kids} baskets.`, `${kids} × ${perKid} = ${kids * perKid} mangoes packed.`],
+        [`Mangoes packed = ${kids} × ${perKid} = <b>${kids * perKid}</b>.`, `Left over = ${total} − ${kids * perKid} = <b>${extra} mango(es)</b>!`]
+      );
+    }
+
+    /* ---------- ACHIEVERS SECTION (2 MARKS — HOTS) ---------- */
+
+    function genBalanceAlgebra(grade) {
+      const i1 = pick(['apple', 'mango', 'star', 'cupcake']);
+      const i2 = pick(['ball', 'balloon', 'marble'].filter(x => x !== i1));
+      const v1 = randInt(grade === 1 ? 3 : 5, grade === 1 ? 8 : 12);
+      const v2 = randInt(grade === 1 ? 2 : 4, grade === 1 ? 9 : 11);
+      if (v1 === v2) return genBalanceAlgebra(grade);
+      const sum1 = v1 + v1;
+      const sum2 = v1 + v2;
+
+      const askTwo = grade === 2 && Math.random() < 0.5;
+      const svg = `<svg viewBox="0 0 340 120" width="350" role="img" aria-label="Picture algebra equations">
+        <rect x="8" y="8" width="324" height="46" rx="12" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.6"/>
+        ${drawIconMini(i1, 86, 31, 13)}
+        <text x="118" y="37" text-anchor="middle" font-size="20" font-weight="900" fill="currentColor">+</text>
+        ${drawIconMini(i1, 150, 31, 13)}
+        <text x="190" y="37" text-anchor="middle" font-size="20" font-weight="900" fill="currentColor">=</text>
+        <text x="235" y="38" text-anchor="middle" font-size="22" font-weight="900" fill="#e11d48">${sum1}</text>
+
+        <rect x="8" y="64" width="324" height="46" rx="12" fill="rgba(37,99,235,0.08)" stroke="#2563eb" stroke-width="1.6"/>
+        ${drawIconMini(i1, 86, 87, 13)}
+        <text x="118" y="93" text-anchor="middle" font-size="20" font-weight="900" fill="currentColor">+</text>
+        ${drawIconMini(i2, 150, 87, 13)}
+        <text x="190" y="93" text-anchor="middle" font-size="20" font-weight="900" fill="currentColor">=</text>
+        <text x="235" y="94" text-anchor="middle" font-size="22" font-weight="900" fill="#2563eb">${sum2}</text>
+      </svg>`;
+
+      const ans = askTwo ? v2 + v2 : v2;
+      const qText = askTwo
+        ? `Find the value of ${i2} + ${i2} using the two clues!`
+        : `Find the value of ONE ${i2} using the two clues!`;
+      const opts = makeOptions(ans, [v1, v2, v2 + 1, v2 - 1, sum2 - sum1, v2 + v1].filter(x => x > 0), { sortNumeric: true, minNum: 1 });
+      return wrapQ(
+        grade, 'balance_algebra',
+        qText,
+        opts,
+        [
+          `Start with the FIRST row! Two identical ${i1}s make ${sum1}.`,
+          `So 1 ${i1} = ${v1}. Now put ${v1} into the second row!`
+        ],
+        [
+          `Row 1: ${i1} + ${i1} = ${sum1} → so 1 ${i1} = <b>${v1}</b>.`,
+          `Row 2: ${v1} + ${i2} = ${sum2} → so 1 ${i2} = ${sum2} − ${v1} = <b>${v2}</b>.`,
+          askTwo ? `Therefore ${i2} + ${i2} = ${v2} + ${v2} = <b>${ans}</b>!` : `So ONE ${i2} = <b>${ans}</b>!`
+        ],
+        svg
+      );
+    }
+
+    function genHotsNumber(grade) {
+      // Unique Mystery Number Detective!
+      let tries = 0;
+      while (tries++ < 60) {
+        const tens = randInt(2, grade === 1 ? 6 : 8);
+        const diff = randInt(-3, 3);
+        const ones = tens + diff;
+        if (ones < 1 || ones > 9 || diff === 0) continue;
+        const secret = tens * 10 + ones;
+        const sumD = tens + ones;
+        const low = Math.max(10, tens * 10 - randInt(4, 12));
+        const high = Math.min(99, tens * 10 + 10 + randInt(1, 9));
+        // Confirm uniqueness in (low, high)
+        const matches = [];
+        for (let x = low + 1; x < high; x++) {
+          const tx = Math.floor(x / 10), ox = x % 10;
+          if (tx + ox === sumD && (ox - tx === diff)) matches.push(x);
+        }
+        if (matches.length !== 1) continue;
+        const relText = diff > 0
+          ? `My ones digit is ${diff} MORE than my tens digit.`
+          : `My ones digit is ${Math.abs(diff)} LESS than my tens digit.`;
+        const distractors = [ones * 10 + tens, secret + 9, secret - 9, secret + 10, secret - 10].filter(x => x >= 10 && x <= 99);
+        const opts = makeOptions(secret, distractors, { sortNumeric: true, minNum: 10 });
+        return wrapQ(
+          grade, 'hots_number',
+          `Mystery Number Detective! I am a 2-digit number between ${low} and ${high}. ${relText} My digits add up to ${sumD}. Who am I?`,
+          opts,
+          [
+            `Test the answer choices one by one against all 3 clues!`,
+            `First check which choices have digits that add up to ${sumD}.`
+          ],
+          [
+            `Check the range: between ${low} and ${high}.`,
+            `Try digits ${tens} and ${ones}: sum = ${tens} + ${ones} = <b>${sumD}</b> ✓.`,
+            `Check difference: ones (${ones}) is ${Math.abs(diff)} ${diff > 0 ? 'more' : 'less'} than tens (${tens}) ✓.`,
+            `The mystery number is <b>${secret}</b>!`
+          ]
+        );
+      }
+      return genBalanceAlgebra(grade);
+    }
+
+    function genHotsWord(grade) {
+      const mode = pick(['fencepost', 'ages', 'stairs']);
+      if (mode === 'fencepost') {
+        const trees = randInt(grade === 1 ? 3 : 4, grade === 1 ? 5 : 6);
+        const gapM = randInt(2, grade === 1 ? 4 : 5);
+        const gaps = trees - 1;
+        const ans = gaps * gapM;
+        let svgTrees = '';
+        const spacing = 280 / (trees - 1);
+        for (let i = 0; i < trees; i++) {
+          const x = 40 + i * spacing;
+          svgTrees += `<rect x="${x - 4}" y="44" width="8" height="24" fill="#92400e"/>
+            <circle cx="${x}" cy="34" r="16" fill="#22c55e" stroke="#15803d" stroke-width="2"/>`;
+          if (i < trees - 1) {
+            svgTrees += `<line x1="${x + 6}" y1="74" x2="${x + spacing - 6}" y2="74" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="${x + spacing / 2}" y="90" text-anchor="middle" font-size="12" font-weight="800" fill="#2563eb">${gapM} m</text>`;
+          }
+        }
+        const svg = `<svg viewBox="0 0 360 100" width="370" role="img" aria-label="Trees planted in a row with gaps">${svgTrees}</svg>`;
+        const opts = makeOptions(ans, [trees * gapM, ans + 1, ans - gapM, ans + 2].filter(x => x > 0), { sortNumeric: true, minNum: 1, unit: ' m' });
+        return wrapQ(
+          grade, 'hots_word',
+          `${trees} trees are planted in a straight line. The distance between every 2 trees next to each other is ${gapM} m. What is the distance from the FIRST tree to the LAST tree?`,
+          opts,
+          [
+            `Be careful! Count the GAPS between the trees, NOT the number of trees!`,
+            `With ${trees} trees in a row, there are ${gaps} gaps of ${gapM} m each.`
+          ],
+          [
+            `Number of gaps = ${trees} − 1 = <b>${gaps} gaps</b>.`,
+            `Total distance = ${gaps} × ${gapM} m = <b>${ans} m</b>!`,
+            `(Classic Olympiad trap: multiplying ${trees} × ${gapM} would add 1 extra gap!)`
+          ],
+          svg
+        );
+      }
+
+      if (mode === 'ages') {
+        const name = pick(KID_NAMES);
+        const age1 = randInt(5, 8);
+        const age2 = age1 + randInt(2, 5);
+        const years = randInt(2, 4);
+        const sumNow = age1 + age2;
+        const ans = sumNow + years * 2;
+        const opts = makeOptions(ans, [sumNow + years, sumNow, ans + 1, ans - 1], { sortNumeric: true, minNum: 1, unit: ' yrs' });
+        return wrapQ(
+          grade, 'hots_word',
+          `Today, ${name} is ${age1} years old and ${name}’s sister is ${age2} years old. What will the SUM of their ages be after ${years} years?`,
+          opts,
+          [
+            `Careful! BOTH children grow older after ${years} years!`,
+            `${name} will be ${age1 + years}, and sister will be ${age2 + years}.`
+          ],
+          [
+            `In ${years} years, ${name} will be ${age1} + ${years} = <b>${age1 + years}</b>.`,
+            `In ${years} years, sister will be ${age2} + ${years} = <b>${age2 + years}</b>.`,
+            `Sum = ${age1 + years} + ${age2 + years} = <b>${ans} years</b>!`,
+            `(Don’t forget: add ${years} TWICE because both grow older!)`
+          ]
+        );
+      }
+
+      // Stairs / floor climbing!
+      const startFloor = randInt(1, 2);
+      const topFloor = startFloor + randInt(3, 5);
+      const stepsPerFloor = randInt(4, grade === 1 ? 6 : 10);
+      const flights = topFloor - startFloor;
+      const ans = flights * stepsPerFloor;
+      const opts = makeOptions(ans, [topFloor * stepsPerFloor, ans - stepsPerFloor, ans + stepsPerFloor, ans + 2].filter(x => x > 0), { sortNumeric: true, minNum: 1, unit: ' steps' });
+      return wrapQ(
+        grade, 'hots_word',
+        `There are ${stepsPerFloor} steps between each floor of a house. How many steps does a puppy climb to go from Floor ${startFloor} to Floor ${topFloor}?`,
+        opts,
+        [
+          `How many flights of stairs are between Floor ${startFloor} and Floor ${topFloor}?`,
+          `${topFloor} − ${startFloor} = ${flights} flights!`
+        ],
+        [
+          `Flights to climb = ${topFloor} − ${startFloor} = <b>${flights} flights</b>.`,
+          `Steps = ${flights} × ${stepsPerFloor} = <b>${ans} steps</b>!`
+        ]
+      );
+    }
+
+    const GENERATORS = {
+      patterns: genPatterns,
+      odd_one: genOddOne,
+      spatial: genSpatial,
+      analogies: genAnalogies,
+      numbers: genNumbers,
+      add_sub: genAddSub,
+      geometry_measure: genGeometryMeasure,
+      mult_data: genMultData,
+      money: genMoney,
+      time: genTime,
+      word_problems: genWordProblems,
+      balance_algebra: genBalanceAlgebra,
+      hots_number: genHotsNumber,
+      hots_word: genHotsWord
+    };
+
+    function generateQuestion(grade, filter = { mode: 'all' }) {
+      let pool = TOPICS;
+      if (filter.mode === 'topic' && filter.topicId && GENERATORS[filter.topicId]) {
+        return GENERATORS[filter.topicId](grade);
+      }
+      if (filter.mode === 'section' && filter.sectionId) {
+        pool = TOPICS.filter(t => t.section === filter.sectionId);
+      }
+      const chosen = pick(pool);
+      return GENERATORS[chosen.id](grade);
+    }
+
+    function buildMockPaper(grade, type = 'mini') {
+      const questions = [];
+      for (const secId of SECTION_ORDER) {
+        const sec = SECTIONS[secId];
+        const count = type === 'full' ? sec.fullCount : sec.miniCount;
+        const secTopics = TOPICS.filter(t => t.section === secId);
+        for (let i = 0; i < count; i++) {
+          const t = secTopics[i % secTopics.length];
+          questions.push(GENERATORS[t.id](grade));
+        }
+      }
+      return questions;
+    }
+
+    /* =====================================================================
+       5. STATE & PERSISTENCE (localStorage)
+    ===================================================================== */
+    function defaultState() {
+      return {
+        grade: 1,
+        sound: true,
+        stars: 0,
+        streak: 0,
+        bestStreak: 0,
+        noHintStreak: 0,
+        totalAnswered: 0,
+        totalCorrect: 0,
+        mistakesFixed: 0,
+        daily: { date: todayKey(), count: 0 },
+        sectionStats: {
+          logical: { c: 0, t: 0 },
+          math: { c: 0, t: 0 },
+          everyday: { c: 0, t: 0 },
+          achievers: { c: 0, t: 0 }
+        },
+        topicStats: {}, // { `${grade}:${topicId}`: { c, t } }
+        badges: [],
+        mistakes: [], // [{ q, userChoice, savedAt }]
+        mockHistory: [] // [{ date, grade, type, score, maxScore, pct, timeSec }]
+      };
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        const merged = { ...base, ...parsed };
+        if (!merged.daily || merged.daily.date !== todayKey()) {
+          merged.daily = { date: todayKey(), count: 0 };
+        }
+        return merged;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(prog));
+      } catch {
+        // Ignore storage quota errors cleanly
+      }
+    }
+
+    let prog = loadProgress();
+
+    // Ephemeral UI state
+    let view = 'home'; // home | practice | mock_setup | mock_live | mock_results | mistakes | badges
+    let practiceFilter = { mode: 'all', sectionId: null, topicId: null };
+    let currentQ = null;
+    let selectedOpt = null;
+    let checked = false;
+    let hintsShown = 0;
+    let feedbackLine = '';
+    let earnedThisQ = 0;
+    let practiceSessionCount = 0;
+
+    let mockState = null; // { type, questions, answers, flagged, index, secondsLeft, totalSeconds, timerId, paused, showPalette, filter }
+    let mistakeSession = null; // { activeIdx, selectedOpt, checked, hintsShown, feedbackLine }
+    let showResetConfirm = false;
+
+    /* =====================================================================
+       6. SOUND EFFECTS (Web Audio API) & CONFETTI
+    ===================================================================== */
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playTone(freq, start, dur, vol = 0.12, type = 'sine') {
+      if (!prog.sound) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + start);
+      gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + dur + 0.02);
+    }
+
+    const sfx = {
+      tap: () => playTone(520, 0, 0.055, 0.06, 'triangle'),
+      hint: () => { playTone(660, 0, 0.09, 0.08, 'sine'); playTone(880, 0.07, 0.12, 0.07, 'sine'); },
+      correct: () => { playTone(523.25, 0, 0.11, 0.12, 'triangle'); playTone(659.25, 0.08, 0.12, 0.12, 'triangle'); playTone(783.99, 0.16, 0.22, 0.13, 'triangle'); },
+      wrong: () => { playTone(260, 0, 0.14, 0.10, 'sine'); playTone(215, 0.11, 0.18, 0.09, 'sine'); },
+      badge: () => { playTone(523, 0, 0.1, 0.12, 'triangle'); playTone(659, 0.09, 0.1, 0.12, 'triangle'); playTone(784, 0.18, 0.1, 0.12, 'triangle'); playTone(1046.5, 0.27, 0.3, 0.14, 'triangle'); }
+    };
+
+    let confettiParticles = [];
+    let confettiAnimId = null;
+    function launchConfetti(count = 55) {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#f59e0b', '#3b82f6', '#10b981', '#e11d48', '#8b5cf6', '#facc15', '#14b8a6'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: canvas.width * (0.25 + Math.random() * 0.5),
+          y: canvas.height * 0.28,
+          vx: (Math.random() - 0.5) * 12,
+          vy: -Math.random() * 11 - 4,
+          size: Math.random() * 8 + 5,
+          color: pick(colors),
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 1
+        });
+      }
+      if (!confettiAnimId) stepConfetti();
+    }
+
+    function stepConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles = confettiParticles.filter(p => p.life > 0.02);
+      confettiParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.34;
+        p.rot += p.vrot;
+        p.life -= 0.015;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(stepConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiAnimId = null;
+      }
+    }
+
+    function showToast(msg) {
+      const root = document.getElementById('toast-root');
+      if (!root) return;
+      const el = document.createElement('div');
+      el.className = 'anim-toast px-4 py-2.5 rounded-2xl font-extrabold text-sm shadow-lg whitespace-nowrap flex items-center gap-2';
+      el.style.background = '#0f172a';
+      el.style.color = '#ffffff';
+      el.style.border = '2px solid #facc15';
+      el.innerHTML = msg;
+      root.innerHTML = '';
+      root.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 3100);
+    }
+
+    /* =====================================================================
+       7. PROGRESS TRACKING & BADGE UNLOCKS
+    ===================================================================== */
+    function checkBadges() {
+      const unlock = id => {
+        if (prog.badges.includes(id)) return false;
+        prog.badges.push(id);
+        const b = BADGES.find(x => x.id === id);
+        if (b) {
+          sfx.badge();
+          showToast(`🏅 Badge Unlocked: <span>${escHtml(b.title)}</span>`);
+        }
+        return true;
+      };
+      if (prog.totalAnswered >= 1) unlock('first_spark');
+      if (prog.streak >= 5) unlock('streak_5');
+      if (prog.streak >= 10) unlock('streak_10');
+      if (prog.noHintStreak >= 5) unlock('no_hint_5');
+      if (prog.sectionStats.logical.c >= 5) unlock('logical_5');
+      if (prog.sectionStats.math.c >= 5) unlock('math_5');
+      if (prog.sectionStats.everyday.c >= 5) unlock('everyday_5');
+      if (prog.sectionStats.achievers.c >= 3) unlock('achiever_3');
+      if (prog.mockHistory.length >= 1) unlock('mock_done');
+      if (prog.mockHistory.some(m => m.pct >= 85)) unlock('mock_gold');
+      if (prog.mistakesFixed >= 3) unlock('mistake_buster');
+      if (prog.daily.count >= 10) unlock('daily_champ');
+    }
+
+    function recordAnswer(q, isCorrect, usedHint, chosenIdx) {
+      if (prog.daily.date !== todayKey()) prog.daily = { date: todayKey(), count: 0 };
+      prog.daily.count += 1;
+      prog.totalAnswered += 1;
+      prog.sectionStats[q.section].t += 1;
+      const tk = `${q.grade}:${q.topicId}`;
+      if (!prog.topicStats[tk]) prog.topicStats[tk] = { c: 0, t: 0 };
+      prog.topicStats[tk].t += 1;
+
+      let starsEarned = 0;
+      if (isCorrect) {
+        prog.totalCorrect += 1;
+        prog.sectionStats[q.section].c += 1;
+        prog.topicStats[tk].c += 1;
+        prog.streak += 1;
+        if (prog.streak > prog.bestStreak) prog.bestStreak = prog.streak;
+        if (!usedHint) prog.noHintStreak += 1;
+        else prog.noHintStreak = 0;
+        starsEarned = q.marks === 2 ? 20 : 10;
+        if (!usedHint) starsEarned += 5;
+        prog.stars += starsEarned;
+      } else {
+        prog.streak = 0;
+        prog.noHintStreak = 0;
+        // Save to Mistake Bank (avoid exact duplicate IDs, cap at 30)
+        if (!prog.mistakes.some(m => m.q.id === q.id)) {
+          prog.mistakes.unshift({ q, userChoice: chosenIdx, savedAt: new Date().toLocaleDateString() });
+          if (prog.mistakes.length > 30) prog.mistakes.pop();
+        }
+      }
+      checkBadges();
+      saveProgress();
+      return starsEarned;
+    }
+
+    /* =====================================================================
+       8. HEADER SYNC
+    ===================================================================== */
+    function renderHeader() {
+      const g1 = document.getElementById('btn-grade-1');
+      const g2 = document.getElementById('btn-grade-2');
+      [g1, g2].forEach(btn => {
+        const g = Number(btn.dataset.grade);
+        if (g === prog.grade) {
+          btn.style.background = '#2563eb';
+          btn.style.color = '#ffffff';
+        } else {
+          btn.style.background = 'transparent';
+          btn.style.color = 'var(--muted-foreground)';
+        }
+      });
+      document.getElementById('stat-streak').textContent = prog.streak;
+      document.getElementById('stat-stars').textContent = prog.stars;
+      const snd = document.getElementById('icon-sound');
+      if (prog.sound) {
+        snd.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path>`;
+      } else {
+        snd.innerHTML = `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="22" y1="9" x2="16" y2="15"></line><line x1="16" y1="9" x2="22" y2="15"></line>`;
+      }
+    }
+
+    /* =====================================================================
+       9. VIEW RENDERERS
+    ===================================================================== */
+    function setView(next) {
+      if (mockState && mockState.timerId && next !== 'mock_live') {
+        clearInterval(mockState.timerId);
+        mockState.timerId = null;
+      }
+      view = next;
+      render();
+      window.scrollTo(0, 0);
+    }
+
+    function render() {
+      renderHeader();
+      const root = document.getElementById('app-root');
+      switch (view) {
+        case 'home': root.innerHTML = renderHome(); bindHome(); break;
+        case 'practice': root.innerHTML = renderPractice(); bindPractice(); break;
+        case 'mock_setup': root.innerHTML = renderMockSetup(); bindMockSetup(); break;
+        case 'mock_live': root.innerHTML = renderMockLive(); bindMockLive(); break;
+        case 'mock_results': root.innerHTML = renderMockResults(); bindMockResults(); break;
+        case 'mistakes': root.innerHTML = renderMistakes(); bindMistakes(); break;
+        case 'badges': root.innerHTML = renderBadges(); bindBadges(); break;
+        default: root.innerHTML = renderHome(); bindHome();
+      }
+    }
+
+    /* ---------- HOME HUB ---------- */
+    function renderHome() {
+      const dailyGoal = 10;
+      const dCount = prog.daily.count || 0;
+      const dPct = Math.min(100, Math.round((dCount / dailyGoal) * 100));
+      const acc = prog.totalAnswered > 0 ? Math.round((prog.totalCorrect / prog.totalAnswered) * 100) : 0;
+
+      const sectionCards = SECTION_ORDER.map(secId => {
+        const s = SECTIONS[secId];
+        const st = prog.sectionStats[secId] || { c: 0, t: 0 };
+        const sPct = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
+        const secTopics = TOPICS.filter(t => t.section === secId);
+        const chips = secTopics.map(t =>
+          `<button type="button" data-start-topic="${t.id}" class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] bg-[var(--background)] hover:border-blue-500 text-left transition">${escHtml(t.name)}</button>`
+        ).join('');
+        return `
+          <div class="card-panel p-4 sm:p-5 flex flex-col gap-3.5 hover:shadow-md transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="inline-block w-3 h-3 rounded-full shrink-0" style="background:${s.color}"></span>
+                  <h3 class="font-extrabold text-base sm:text-lg leading-tight">${s.name}</h3>
+                </div>
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">${s.desc}</p>
+              </div>
+              <span class="shrink-0 px-2 py-1 rounded-lg text-xs font-extrabold" style="background:${s.soft}; color:${s.color};">${s.marks}m/Q</span>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs font-bold text-[var(--muted-foreground)]">
+                <span>${st.t > 0 ? `${st.c}/${st.t} correct` : 'Not started yet'}</span>
+                <span class="tabular-nums" style="color:${s.color};">${st.t > 0 ? `${sPct}%` : 'Fresh!'}</span>
+              </div>
+              <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${sPct}%; background:${s.color};"></div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">${chips}</div>
+            <div class="mt-auto pt-1">
+              <button type="button" data-start-section="${secId}" class="btn-tactile ${s.btnClass} w-full py-2.5 px-4 rounded-2xl text-sm font-extrabold">
+                Practice ${s.short} Mix →
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="space-y-6 anim-pop">
+          <!-- Hero -->
+          <section class="hero-surface rounded-3xl p-5 sm:p-7 flex flex-col sm:flex-row items-center gap-5">
+            <div class="anim-float shrink-0">${drawMascotSVG(92)}</div>
+            <div class="flex-1 min-w-0 text-center sm:text-left space-y-2.5">
+              <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+                Ready to shine in <span class="whitespace-nowrap" style="color:#2563eb;">Class ${prog.grade}</span> Maths Olympiad?
+              </h1>
+              <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-xl">
+                Fresh visual puzzles, gentle step-by-step hints, and real SOF IMO style mock tests made just for young thinkers!
+              </p>
+              <!-- Daily Goal Bar -->
+              <div class="pt-1 max-w-md mx-auto sm:mx-0">
+                <div class="flex justify-between text-xs font-extrabold mb-1">
+                  <span>Today’s Practice Goal</span>
+                  <span class="tabular-nums" style="color:#16a34a;">${dCount} / ${dailyGoal} Qs ${dCount >= dailyGoal ? '🎉' : ''}</span>
+                </div>
+                <div class="h-3 rounded-full bg-[var(--card)] border border-[var(--border)] overflow-hidden p-0.5">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${dPct}%; background: linear-gradient(90deg, #16a34a, #14b8a6);"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Primary Action Trio -->
+          <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <button id="home-btn-quick" type="button" class="btn-tactile btn-primary-chunk rounded-3xl p-5 text-left flex flex-col justify-between min-h-[116px]">
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">Unlimited Practice</span>
+                <span class="text-2xl">🚀</span>
+              </div>
+              <span class="text-xs sm:text-sm opacity-90 font-semibold mt-2">Mix of all Class ${prog.grade} topics with hints &amp; solutions</span>
+            </button>
+
+            <button id="home-btn-mock" type="button" class="btn-tactile btn-amber-chunk rounded-3xl p-5 text-left flex flex-col justify-between min-h-[116px]">
+              <div class="flex items-center justify-between">
+                <span class="text-lg font-black">Timed Mock Test</span>
+                <span class="text-2xl">⏱️</span>
+              </div>
+              <span class="text-xs sm:text-sm opacity-90 font-semibold mt-2">10-Q Mini Mock or full 35-Q SOF IMO (40 marks)</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-3.5">
+              <button id="home-btn-mistakes" type="button" class="btn-tactile card-panel p-4 text-left flex flex-col justify-between hover:border-rose-500 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xl">🔁</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-black tabular-nums" style="background:${prog.mistakes.length ? 'rgba(225,29,72,0.14)' : 'rgba(22,163,74,0.14)'}; color:${prog.mistakes.length ? '#e11d48' : '#16a34a'};">${prog.mistakes.length}</span>
+                </div>
+                <div>
+                  <div class="font-extrabold text-sm leading-tight">Mistakes</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${prog.mistakes.length ? 'Retry &amp; master' : 'All clear!'}</div>
+                </div>
+              </button>
+
+              <button id="home-btn-badges" type="button" class="btn-tactile card-panel p-4 text-left flex flex-col justify-between hover:border-amber-500 transition">
+                <div class="flex items-center justify-between">
+                  <span class="text-xl">🏅</span>
+                  <span class="px-2 py-0.5 rounded-full text-xs font-black tabular-nums" style="background:rgba(245,158,11,0.16); color:#d97706;">${prog.badges.length}/${BADGES.length}</span>
+                </div>
+                <div>
+                  <div class="font-extrabold text-sm leading-tight">Stickers</div>
+                  <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${prog.totalAnswered ? `${acc}% accuracy` : 'Earn rewards'}</div>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Explore by Section -->
+          <section class="space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2">
+              <h2 class="text-lg sm:text-xl font-black tracking-tight">Explore SOF IMO Sections</h2>
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">Tap any topic chip to jump in</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${sectionCards}
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function bindHome() {
+      document.getElementById('home-btn-quick').onclick = () => {
+        sfx.tap();
+        startPractice({ mode: 'all', sectionId: null, topicId: null });
+      };
+      document.getElementById('home-btn-mock').onclick = () => { sfx.tap(); setView('mock_setup'); };
+      document.getElementById('home-btn-mistakes').onclick = () => {
+        sfx.tap();
+        mistakeSession = null;
+        setView('mistakes');
+      };
+      document.getElementById('home-btn-badges').onclick = () => { sfx.tap(); showResetConfirm = false; setView('badges'); };
+
+      document.querySelectorAll('[data-start-section]').forEach(btn => {
+        btn.onclick = () => {
+          sfx.tap();
+          startPractice({ mode: 'section', sectionId: btn.dataset.startSection, topicId: null });
+        };
+      });
+      document.querySelectorAll('[data-start-topic]').forEach(btn => {
+        btn.onclick = () => {
+          sfx.tap();
+          const t = TOPIC_MAP[btn.dataset.startTopic];
+          startPractice({ mode: 'topic', sectionId: t.section, topicId: t.id });
+        };
+      });
+    }
+
+    /* ---------- TOPIC / UNLIMITED PRACTICE ---------- */
+    function startPractice(filter) {
+      practiceFilter = filter;
+      practiceSessionCount = 0;
+      nextPracticeQuestion();
+      setView('practice');
+    }
+
+    function nextPracticeQuestion() {
+      currentQ = generateQuestion(prog.grade, practiceFilter);
+      selectedOpt = null;
+      checked = false;
+      hintsShown = 0;
+      feedbackLine = '';
+      earnedThisQ = 0;
+      practiceSessionCount += 1;
+    }
+
+    function renderQuestionCard(q, opts) {
+      // Reusable renderer for Practice & Mistake review
+      const sec = SECTIONS[q.section];
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsHtml = q.options.map((opt, idx) => {
+        let cls = 'option-card';
+        let iconBadge = `<span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black shrink-0" style="background:var(--background); border:1.5px solid var(--border);">${letters[idx]}</span>`;
+        if (opts.checked) {
+          if (idx === q.correctIndex) {
+            cls += ' opt-correct';
+            iconBadge = `<span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black shrink-0 text-white" style="background:#16a34a;">✓</span>`;
+          } else if (idx === opts.selectedOpt) {
+            cls += ' opt-wrong';
+            iconBadge = `<span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black shrink-0 text-white" style="background:#ef4444;">✗</span>`;
+          }
+        } else if (idx === opts.selectedOpt) {
+          cls += ' opt-selected';
+          iconBadge = `<span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black shrink-0 text-white" style="background:#2563eb;">${letters[idx]}</span>`;
+        }
+        return `<button type="button" data-opt-idx="${idx}" ${opts.checked ? 'disabled' : ''} class="${cls} w-full rounded-2xl p-3.5 sm:p-4 text-left flex items-center gap-3 min-h-[58px] cursor-pointer disabled:cursor-default">
+          ${iconBadge}
+          <span class="text-base sm:text-lg font-extrabold leading-snug break-words min-w-0">${escHtml(opt)}</span>
+        </button>`;
+      }).join('');
+
+      const hintItems = q.hints.slice(0, opts.hintsShown).map((h, i) => `
+        <div class="p-3 rounded-2xl text-sm flex gap-2.5 items-start anim-pop" style="background:rgba(245,158,11,0.12); border:1.5px solid rgba(217,119,6,0.35);">
+          <span class="font-black shrink-0" style="color:#d97706;">Hint ${i + 1}:</span>
+          <span class="leading-relaxed">${escHtml(h)}</span>
+        </div>`).join('');
+
+      const isRight = opts.checked && opts.selectedOpt === q.correctIndex;
+      const solutionHtml = opts.checked ? `
+        <div class="mt-4 rounded-2xl p-4 sm:p-5 space-y-3 anim-pop ${isRight ? '' : 'anim-shake'}" style="background:${isRight ? 'rgba(22,163,74,0.10)' : 'rgba(239,68,68,0.09)'}; border:2px solid ${isRight ? 'rgba(22,163,74,0.4)' : 'rgba(239,68,68,0.38)'};">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-black text-base sm:text-lg" style="color:${isRight ? '#15803d' : '#dc2626'};">
+              ${isRight ? '🌟 ' : '💪 '}${escHtml(opts.feedbackLine)}
+            </div>
+            ${isRight && opts.earnedStars > 0 ? `<span class="px-3 py-1 rounded-full text-xs font-black text-white" style="background:#f59e0b;">+${opts.earnedStars} Stars ⭐</span>` : ''}
+          </div>
+          <div class="rounded-2xl p-3.5 bg-[var(--card)] border border-[var(--border)] space-y-1.5">
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)]">Step-by-Step Solution</div>
+            ${q.steps.map((st, idx) => `<div class="text-sm sm:text-base leading-relaxed flex gap-2"><span class="font-black shrink-0" style="color:${sec.color};">${idx + 1}.</span><span>${st}</span></div>`).join('')}
+          </div>
+        </div>` : '';
+
+      return `
+        <div class="card-panel p-4 sm:p-7 space-y-5 anim-pop">
+          <!-- Meta row -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold" style="background:${sec.soft}; color:${sec.color};">${sec.name}</span>
+              <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${escHtml(q.topicName)}</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-black tabular-nums" style="background:${q.marks === 2 ? 'rgba(225,29,72,0.14)' : 'var(--background)'}; color:${q.marks === 2 ? '#e11d48' : 'var(--muted-foreground)'}; border:1px solid ${q.marks === 2 ? 'rgba(225,29,72,0.35)' : 'var(--border)'};">
+              ${q.marks === 2 ? '★ 2 Marks • Achievers' : '1 Mark'}
+            </span>
+          </div>
+
+          <!-- Prompt -->
+          <h2 class="text-lg sm:text-2xl font-extrabold leading-snug tracking-tight">${escHtml(q.prompt)}</h2>
+
+          <!-- Optional SVG Visual -->
+          ${q.svg ? `<div class="svg-stage py-3 px-2 rounded-2xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto">${q.svg}</div>` : ''}
+
+          <!-- Options Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${optionsHtml}</div>
+
+          <!-- Hint Area -->
+          ${(!opts.checked && q.hints && q.hints.length > 0) ? `
+            <div class="space-y-2.5">
+              ${hintItems}
+              ${opts.hintsShown < q.hints.length ? `
+                <button id="btn-show-hint" type="button" class="btn-tactile inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold border border-[var(--border)] bg-[var(--background)] hover:border-amber-500 transition">
+                  <span>💡</span>
+                  <span>${opts.hintsShown === 0 ? 'Need a Hint?' : 'Show One More Hint'}</span>
+                </button>` : ''}
+            </div>` : ''}
+
+          <!-- Solution Banner -->
+          ${solutionHtml}
+
+          <!-- Action Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+            <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline font-semibold">Tip: Press A–D to pick, H for hint, Enter to continue</span>
+            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+              ${!opts.checked ? `
+                <button id="btn-check-answer" type="button" ${opts.selectedOpt === null ? 'disabled' : ''} class="btn-tactile btn-success-chunk w-full sm:w-auto px-6 py-3 rounded-2xl text-sm sm:text-base font-black disabled:opacity-45 disabled:cursor-not-allowed">
+                  Check Answer ✓
+                </button>` : `
+                <button id="btn-next-q" type="button" class="btn-tactile btn-primary-chunk w-full sm:w-auto px-6 py-3 rounded-2xl text-sm sm:text-base font-black">
+                  ${opts.nextLabel || 'Next Fresh Question →'}
+                </button>`}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderPractice() {
+      const modeTitle = practiceFilter.mode === 'topic'
+        ? TOPIC_MAP[practiceFilter.topicId].name
+        : practiceFilter.mode === 'section'
+          ? `${SECTIONS[practiceFilter.sectionId].name}`
+          : `All Class ${prog.grade} Topics Mix`;
+
+      const scopeToggle = practiceFilter.mode !== 'all'
+        ? `<button id="btn-switch-mix" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--card)] hover:border-blue-500">Mix All Topics</button>`
+        : `<span class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[var(--card)] border border-[var(--border)] tabular-nums">Session Q#${practiceSessionCount}</span>`;
+
+      return `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button id="btn-back-home" type="button" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-[var(--border)] bg-[var(--card)] hover:border-blue-500">
+              ← Home
+            </button>
+            <div class="font-extrabold text-sm sm:text-base truncate">${escHtml(modeTitle)}</div>
+            ${scopeToggle}
+          </div>
+          ${renderQuestionCard(currentQ, {
+            selectedOpt,
+            checked,
+            hintsShown,
+            feedbackLine,
+            earnedStars: earnedThisQ,
+            nextLabel: 'Next Fresh Question →'
+          })}
+        </div>`;
+    }
+
+    function bindPractice() {
+      document.getElementById('btn-back-home').onclick = () => { sfx.tap(); setView('home'); };
+      const mixBtn = document.getElementById('btn-switch-mix');
+      if (mixBtn) mixBtn.onclick = () => { sfx.tap(); startPractice({ mode: 'all', sectionId: null, topicId: null }); };
+
+      document.querySelectorAll('[data-opt-idx]').forEach(btn => {
+        btn.onclick = () => {
+          if (checked) return;
+          sfx.tap();
+          selectedOpt = Number(btn.dataset.optIdx);
+          render();
+        };
+      });
+
+      const hintBtn = document.getElementById('btn-show-hint');
+      if (hintBtn) hintBtn.onclick = () => {
+        sfx.hint();
+        hintsShown = Math.min(currentQ.hints.length, hintsShown + 1);
+        render();
+      };
+
+      const checkBtn = document.getElementById('btn-check-answer');
+      if (checkBtn) checkBtn.onclick = () => submitPracticeCheck();
+
+      const nextBtn = document.getElementById('btn-next-q');
+      if (nextBtn) nextBtn.onclick = () => {
+        sfx.tap();
+        nextPracticeQuestion();
+        render();
+      };
+    }
+
+    function submitPracticeCheck() {
+      if (checked || selectedOpt === null) return;
+      checked = true;
+      const isRight = selectedOpt === currentQ.correctIndex;
+      feedbackLine = isRight ? pick(PRAISE_WORDS) : pick(ENCOURAGE_WORDS);
+      earnedThisQ = recordAnswer(currentQ, isRight, hintsShown > 0, selectedOpt);
+      if (isRight) {
+        sfx.correct();
+        launchConfetti(currentQ.marks === 2 ? 70 : 42);
+      } else {
+        sfx.wrong();
+      }
+      render();
+    }
+
+    /* ---------- MOCK TEST SETUP ---------- */
+    function renderMockSetup() {
+      return `
+        <div class="space-y-5 anim-pop max-w-3xl mx-auto">
+          <div class="flex items-center justify-between">
+            <button id="btn-back-home" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-[var(--border)] bg-[var(--card)] hover:border-blue-500">← Home</button>
+            <span class="px-3 py-1 rounded-xl text-xs font-extrabold" style="background:rgba(37,99,235,0.12); color:#2563eb;">Class ${prog.grade} SOF IMO Pattern</span>
+          </div>
+
+          <div class="text-center space-y-2 py-2">
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Choose Your Timed Mock Test</h1>
+            <p class="text-sm sm:text-base text-[var(--muted-foreground)]">Every mock builds brand-new questions across all 4 SOF IMO sections. No hints during the test — full solutions after you submit!</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="card-panel p-5 sm:p-6 flex flex-col gap-4 border-2 hover:border-teal-500 transition">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-black" style="background:rgba(13,148,136,0.14); color:#0d9488;">BITE-SIZED</span>
+                <span class="text-2xl">⚡</span>
+              </div>
+              <div>
+                <h2 class="text-xl font-black">Quick Mini Mock</h2>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">Great for daily practice without getting tired!</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">10 Questions</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">12 Marks</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">15 Minutes</span>
+              </div>
+              <button id="btn-start-mini" type="button" class="btn-tactile btn-teal-chunk mt-auto w-full py-3 rounded-2xl text-sm font-black">
+                Start Mini Mock →
+              </button>
+            </div>
+
+            <div class="card-panel p-5 sm:p-6 flex flex-col gap-4 border-2 hover:border-amber-500 transition">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-black" style="background:rgba(217,119,6,0.14); color:#d97706;">EXAM REAL</span>
+                <span class="text-2xl">🏆</span>
+              </div>
+              <div>
+                <h2 class="text-xl font-black">Full SOF IMO Mock</h2>
+                <p class="text-sm text-[var(--muted-foreground)] mt-1">Exact official Class ${prog.grade} question &amp; mark blueprint.</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs font-extrabold">
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">35 Questions</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">40 Marks</span>
+                <span class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)]">60 Minutes</span>
+              </div>
+              <button id="btn-start-full" type="button" class="btn-tactile btn-amber-chunk mt-auto w-full py-3 rounded-2xl text-sm font-black">
+                Start Full Mock →
+              </button>
+            </div>
+          </div>
+
+          <!-- Blueprint Table -->
+          <div class="card-panel p-4 sm:p-5 overflow-x-auto">
+            <div class="text-xs font-black uppercase tracking-wider text-[var(--muted-foreground)] mb-3">SOF IMO Class ${prog.grade} Marking Blueprint</div>
+            <table class="w-full text-sm border-collapse min-w-[320px]">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-left text-xs text-[var(--muted-foreground)]">
+                  <th class="pb-2 font-extrabold">Section</th>
+                  <th class="pb-2 font-extrabold text-center">Mini</th>
+                  <th class="pb-2 font-extrabold text-center">Full</th>
+                  <th class="pb-2 font-extrabold text-right">Marks/Q</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${SECTION_ORDER.map(id => {
+                  const s = SECTIONS[id];
+                  return `<tr class="border-b border-[var(--border)] last:border-0">
+                    <td class="py-2.5 font-extrabold flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>${s.name}</td>
+                    <td class="py-2.5 text-center tabular-nums font-bold">${s.miniCount} Q</td>
+                    <td class="py-2.5 text-center tabular-nums font-bold">${s.fullCount} Q</td>
+                    <td class="py-2.5 text-right tabular-nums font-black" style="color:${s.color};">${s.marks}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>`;
+    }
+
+    function bindMockSetup() {
+      document.getElementById('btn-back-home').onclick = () => { sfx.tap(); setView('home'); };
+      document.getElementById('btn-start-mini').onclick = () => { sfx.tap(); beginMock('mini'); };
+      document.getElementById('btn-start-full').onclick = () => { sfx.tap(); beginMock('full'); };
+    }
+
+    function beginMock(type) {
+      const qs = buildMockPaper(prog.grade, type);
+      const totalSeconds = type === 'full' ? 60 * 60 : 15 * 60;
+      mockState = {
+        type,
+        grade: prog.grade,
+        questions: qs,
+        answers: Array(qs.length).fill(null),
+        flagged: Array(qs.length).fill(false),
+        index: 0,
+        secondsLeft: totalSeconds,
+        totalSeconds,
+        paused: false,
+        showPalette: false,
+        showSubmitConfirm: false,
+        reviewFilter: 'all',
+        timerId: null
+      };
+      mockState.timerId = setInterval(() => {
+        if (!mockState || mockState.paused || view !== 'mock_live') return;
+        mockState.secondsLeft -= 1;
+        const tEl = document.getElementById('mock-timer-text');
+        if (tEl) {
+          tEl.textContent = fmtTime(mockState.secondsLeft);
+          tEl.style.color = mockState.secondsLeft <= 60 ? '#ef4444' : mockState.secondsLeft <= 300 ? '#d97706' : 'var(--foreground)';
+        }
+        if (mockState.secondsLeft <= 0) {
+          finishMock();
+        }
+      }, 1000);
+      setView('mock_live');
+    }
+
+    /* ---------- MOCK TEST LIVE ---------- */
+    function renderMockLive() {
+      const m = mockState;
+      const q = m.questions[m.index];
+      const sec = SECTIONS[q.section];
+      const answeredCount = m.answers.filter(a => a !== null).length;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const paletteBtns = m.questions.map((item, i) => {
+        const isCurr = i === m.index;
+        const isAns = m.answers[i] !== null;
+        const isFlag = m.flagged[i];
+        let bg = 'var(--background)', col = 'var(--foreground)', bd = 'var(--border)';
+        if (isFlag) { bg = 'rgba(245,158,11,0.20)'; col = '#b45309'; bd = '#d97706'; }
+        else if (isAns) { bg = 'rgba(22,163,74,0.18)'; col = '#15803d'; bd = '#16a34a'; }
+        if (isCurr) { bg = '#2563eb'; col = '#ffffff'; bd = '#1d4ed8'; }
+        return `<button type="button" data-jump-q="${i}" class="w-9 h-9 rounded-xl text-xs font-black tabular-nums cursor-pointer transition" style="background:${bg}; color:${col}; border:2px solid ${bd};">${i + 1}</button>`;
+      }).join('');
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        const isSel = m.answers[m.index] === idx;
+        return `<button type="button" data-mock-opt="${idx}" class="option-card ${isSel ? 'opt-selected' : ''} w-full rounded-2xl p-3.5 sm:p-4 text-left flex items-center gap-3 min-h-[58px] cursor-pointer">
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center text-sm font-black shrink-0" style="background:${isSel ? '#2563eb' : 'var(--background)'}; color:${isSel ? '#ffffff' : 'var(--foreground)'}; border:1.5px solid ${isSel ? '#2563eb' : 'var(--border)'};">${letters[idx]}</span>
+          <span class="text-base sm:text-lg font-extrabold leading-snug break-words min-w-0">${escHtml(opt)}</span>
+        </button>`;
+      }).join('');
+
+      return `
+        <div class="space-y-4">
+          <!-- Exam Top Bar -->
+          <div class="card-panel p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5">
+              <div class="px-3 py-1.5 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center gap-1.5">
+                <span class="text-sm">⏱️</span>
+                <span id="mock-timer-text" class="font-black text-sm sm:text-base tabular-nums" style="color:${m.secondsLeft <= 60 ? '#ef4444' : m.secondsLeft <= 300 ? '#d97706' : 'var(--foreground)'};">${fmtTime(m.secondsLeft)}</span>
+              </div>
+              <button id="btn-mock-pause" type="button" class="btn-tactile px-2.5 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--background)]">
+                ${m.paused ? '▶ Resume' : '⏸ Pause'}
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-toggle-palette" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--background)] tabular-nums">
+                ${answeredCount}/${m.questions.length} Done ▾
+              </button>
+              <button id="btn-mock-submit-ask" type="button" class="btn-tactile btn-success-chunk px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-black">
+                Submit
+              </button>
+            </div>
+          </div>
+
+          ${m.showSubmitConfirm ? `
+            <div class="card-panel p-4 flex flex-wrap items-center justify-between gap-3 anim-pop" style="background:rgba(245,158,11,0.12); border-color:#d97706;">
+              <div class="text-sm font-extrabold">
+                Ready to finish? You answered <b>${answeredCount}</b> of <b>${m.questions.length}</b> questions.
+              </div>
+              <div class="flex gap-2">
+                <button id="btn-mock-cancel-sub" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--card)]">Keep Going</button>
+                <button id="btn-mock-confirm-sub" type="button" class="btn-tactile btn-success-chunk px-4 py-1.5 rounded-xl text-xs font-black">Finish &amp; See Score</button>
+              </div>
+            </div>` : ''}
+
+          ${m.showPalette ? `
+            <div class="card-panel p-4 space-y-2.5 anim-pop">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[var(--muted-foreground)]">
+                <span>Jump to any question</span>
+                <div class="flex gap-3"><span>🟢 Answered</span><span>🟡 Flagged</span><span>⚪ Empty</span></div>
+              </div>
+              <div class="flex flex-wrap gap-2">${paletteBtns}</div>
+            </div>` : ''}
+
+          ${m.paused ? `
+            <div class="card-panel p-10 text-center space-y-4">
+              <div class="text-4xl">⏸️</div>
+              <h2 class="text-2xl font-black">Test Paused</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">Take a quick water break! Your timer is safely paused.</p>
+              <button id="btn-mock-resume-big" type="button" class="btn-tactile btn-primary-chunk px-6 py-3 rounded-2xl font-black text-sm">Resume Test ▶</button>
+            </div>` : `
+            <!-- Question Area -->
+            <div class="card-panel p-4 sm:p-7 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-black tabular-nums bg-[var(--background)] border border-[var(--border)]">Q${m.index + 1} / ${m.questions.length}</span>
+                  <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold" style="background:${sec.soft}; color:${sec.color};">${sec.name}</span>
+                </div>
+                <button id="btn-mock-flag" type="button" class="btn-tactile px-2.5 py-1 rounded-xl text-xs font-extrabold border ${m.flagged[m.index] ? 'border-amber-500 text-amber-600' : 'border-[var(--border)] text-[var(--muted-foreground)]'} bg-[var(--background)]">
+                  ${m.flagged[m.index] ? '★ Flagged' : '☆ Flag'}
+                </button>
+              </div>
+
+              <h2 class="text-lg sm:text-2xl font-extrabold leading-snug">${escHtml(q.prompt)}</h2>
+              ${q.svg ? `<div class="svg-stage py-3 px-2 rounded-2xl bg-[var(--background)] border border-[var(--border)] overflow-x-auto">${q.svg}</div>` : ''}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${optionsHtml}</div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-[var(--border)]">
+                <div class="flex gap-2">
+                  <button id="btn-mock-prev" type="button" ${m.index === 0 ? 'disabled' : ''} class="btn-tactile px-4 py-2.5 rounded-2xl text-sm font-extrabold border border-[var(--border)] bg-[var(--background)] disabled:opacity-40">← Prev</button>
+                  <button id="btn-mock-clear" type="button" ${m.answers[m.index] === null ? 'disabled' : ''} class="btn-tactile px-3 py-2.5 rounded-2xl text-xs font-bold text-[var(--muted-foreground)] border border-[var(--border)] bg-[var(--background)] disabled:opacity-40">Clear</button>
+                </div>
+                ${m.index < m.questions.length - 1
+                  ? `<button id="btn-mock-next" type="button" class="btn-tactile btn-primary-chunk px-6 py-2.5 rounded-2xl text-sm font-black">Next →</button>`
+                  : `<button id="btn-mock-finish-last" type="button" class="btn-tactile btn-success-chunk px-6 py-2.5 rounded-2xl text-sm font-black">Submit Test ✓</button>`}
+              </div>
+            </div>`}
+        </div>`;
+    }
+
+    function bindMockLive() {
+      const m = mockState;
+      document.getElementById('btn-mock-pause').onclick = () => { sfx.tap(); m.paused = !m.paused; render(); };
+      const resumeBig = document.getElementById('btn-mock-resume-big');
+      if (resumeBig) resumeBig.onclick = () => { sfx.tap(); m.paused = false; render(); };
+      document.getElementById('btn-toggle-palette').onclick = () => { sfx.tap(); m.showPalette = !m.showPalette; render(); };
+      document.getElementById('btn-mock-submit-ask').onclick = () => { sfx.tap(); m.showSubmitConfirm = !m.showSubmitConfirm; render(); };
+      const cancelSub = document.getElementById('btn-mock-cancel-sub');
+      if (cancelSub) cancelSub.onclick = () => { sfx.tap(); m.showSubmitConfirm = false; render(); };
+      const confirmSub = document.getElementById('btn-mock-confirm-sub');
+      if (confirmSub) confirmSub.onclick = () => finishMock();
+
+      document.querySelectorAll('[data-jump-q]').forEach(b => {
+        b.onclick = () => { sfx.tap(); m.index = Number(b.dataset.jumpQ); m.showPalette = false; render(); };
+      });
+      document.querySelectorAll('[data-mock-opt]').forEach(b => {
+        b.onclick = () => { sfx.tap(); m.answers[m.index] = Number(b.dataset.mockOpt); render(); };
+      });
+      const flagBtn = document.getElementById('btn-mock-flag');
+      if (flagBtn) flagBtn.onclick = () => { sfx.tap(); m.flagged[m.index] = !m.flagged[m.index]; render(); };
+      const prevBtn = document.getElementById('btn-mock-prev');
+      if (prevBtn) prevBtn.onclick = () => { if (m.index > 0) { sfx.tap(); m.index--; render(); } };
+      const clearBtn = document.getElementById('btn-mock-clear');
+      if (clearBtn) clearBtn.onclick = () => { sfx.tap(); m.answers[m.index] = null; render(); };
+      const nextBtn = document.getElementById('btn-mock-next');
+      if (nextBtn) nextBtn.onclick = () => { if (m.index < m.questions.length - 1) { sfx.tap(); m.index++; render(); } };
+      const finBtn = document.getElementById('btn-mock-finish-last');
+      if (finBtn) finBtn.onclick = () => { sfx.tap(); m.showSubmitConfirm = true; render(); };
+    }
+
+    function finishMock() {
+      const m = mockState;
+      if (m.timerId) { clearInterval(m.timerId); m.timerId = null; }
+      let score = 0, maxScore = 0, correctCnt = 0;
+      const bySec = {
+        logical: { s: 0, max: 0, c: 0, t: 0 },
+        math: { s: 0, max: 0, c: 0, t: 0 },
+        everyday: { s: 0, max: 0, c: 0, t: 0 },
+        achievers: { s: 0, max: 0, c: 0, t: 0 }
+      };
+      m.questions.forEach((q, i) => {
+        maxScore += q.marks;
+        bySec[q.section].max += q.marks;
+        bySec[q.section].t += 1;
+        const userAns = m.answers[i];
+        const isRight = userAns === q.correctIndex;
+        if (isRight) {
+          score += q.marks;
+          correctCnt += 1;
+          bySec[q.section].s += q.marks;
+          bySec[q.section].c += 1;
+          prog.sectionStats[q.section].c += 1;
+          prog.sectionStats[q.section].t += 1;
+        } else {
+          prog.sectionStats[q.section].t += 1;
+          if (!prog.mistakes.some(ms => ms.q.id === q.id)) {
+            prog.mistakes.unshift({ q, userChoice: userAns, savedAt: new Date().toLocaleDateString() });
+            if (prog.mistakes.length > 30) prog.mistakes.pop();
+          }
+        }
+        const tk = `${q.grade}:${q.topicId}`;
+        if (!prog.topicStats[tk]) prog.topicStats[tk] = { c: 0, t: 0 };
+        prog.topicStats[tk].t += 1;
+        if (isRight) prog.topicStats[tk].c += 1;
+      });
+      const pct = maxScore > 0 ? Math.round((score / maxScore) * 100) : 0;
+      const timeSec = m.totalSeconds - Math.max(0, m.secondsLeft);
+      prog.totalAnswered += m.questions.length;
+      prog.totalCorrect += correctCnt;
+      if (prog.daily.date !== todayKey()) prog.daily = { date: todayKey(), count: 0 };
+      prog.daily.count += m.questions.length;
+      prog.stars += score * 5 + 20;
+      prog.mockHistory.unshift({
+        date: new Date().toLocaleDateString(),
+        grade: m.grade,
+        type: m.type,
+        score,
+        maxScore,
+        pct,
+        timeSec
+      });
+      if (prog.mockHistory.length > 15) prog.mockHistory.pop();
+
+      m.result = { score, maxScore, pct, correctCnt, timeSec, bySec };
+      checkBadges();
+      saveProgress();
+      sfx.badge();
+      if (pct >= 60) launchConfetti(90);
+      setView('mock_results');
+    }
+
+    /* ---------- MOCK RESULTS & REVIEW ---------- */
+    function renderMockResults() {
+      const m = mockState;
+      const r = m.result;
+      const award = r.pct >= 85 ? { title: 'Gold Star Achiever! 🥇', col: '#d97706' }
+        : r.pct >= 70 ? { title: 'Silver Medal Hero! 🥈', col: '#64748b' }
+        : r.pct >= 50 ? { title: 'Bronze Spark Champion! 🥉', col: '#b45309' }
+        : { title: 'Rising Math Explorer! 🌟', col: '#2563eb' };
+
+      // Find weakest section
+      let weakestId = 'logical', lowestPct = 101;
+      SECTION_ORDER.forEach(id => {
+        const bp = r.bySec[id].max > 0 ? Math.round((r.bySec[id].s / r.bySec[id].max) * 100) : 100;
+        if (bp < lowestPct) { lowestPct = bp; weakestId = id; }
+      });
+
+      const secBars = SECTION_ORDER.map(id => {
+        const s = SECTIONS[id];
+        const b = r.bySec[id];
+        const bp = b.max > 0 ? Math.round((b.s / b.max) * 100) : 0;
+        return `<div class="space-y-1">
+          <div class="flex justify-between text-xs sm:text-sm font-extrabold">
+            <span>${s.name}</span>
+            <span class="tabular-nums" style="color:${s.color};">${b.s}/${b.max} marks (${bp}%)</span>
+          </div>
+          <div class="h-3 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${bp}%; background:${s.color};"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const filter = m.reviewFilter || 'all';
+      const filtered = m.questions.map((q, i) => ({ q, i, userAns: m.answers[i], flag: m.flagged[i] })).filter(item => {
+        if (filter === 'wrong') return item.userAns !== item.q.correctIndex;
+        if (filter === 'correct') return item.userAns === item.q.correctIndex;
+        if (filter === 'flagged') return item.flag;
+        return true;
+      });
+      const letters = ['A', 'B', 'C', 'D'];
+      const reviewList = filtered.map(({ q, i, userAns }) => {
+        const isRight = userAns === q.correctIndex;
+        const sec = SECTIONS[q.section];
+        return `<details class="card-panel p-4 group">
+          <summary class="flex items-center justify-between gap-2 cursor-pointer list-none">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0 text-white" style="background:${isRight ? '#16a34a' : '#ef4444'};">${isRight ? '✓' : '✗'}</span>
+              <div class="min-w-0">
+                <div class="font-extrabold text-sm truncate">Q${i + 1}: ${escHtml(q.prompt)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${sec.short} • ${q.marks}m • You: ${userAns === null ? 'Skipped' : letters[userAns]} • Correct: ${letters[q.correctIndex]}</div>
+              </div>
+            </div>
+            <span class="text-xs font-extrabold text-[var(--muted-foreground)] shrink-0">
+              <span class="group-open:hidden">View ▾</span>
+              <span class="hidden group-open:inline">Hide ▴</span>
+            </span>
+          </summary>
+          <div class="mt-3 pt-3 border-t border-[var(--border)] space-y-3">
+            ${q.svg ? `<div class="svg-stage py-2 rounded-xl bg-[var(--background)] overflow-x-auto">${q.svg}</div>` : ''}
+            <div class="text-sm font-bold">
+              Correct answer: <span style="color:#16a34a;">${letters[q.correctIndex]}. ${escHtml(q.options[q.correctIndex])}</span>
+              ${userAns !== null && !isRight ? ` &nbsp;|&nbsp; Your choice: <span style="color:#ef4444;">${letters[userAns]}. ${escHtml(q.options[userAns])}</span>` : ''}
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--background)] space-y-1">
+              ${q.steps.map((st, idx) => `<div class="text-xs sm:text-sm"><b style="color:${sec.color};">${idx + 1}.</b> ${st}</div>`).join('')}
+            </div>
+          </div>
+        </details>`;
+      }).join('');
+
+      return `
+        <div class="space-y-5 anim-pop">
+          <div class="hero-surface rounded-3xl p-6 text-center space-y-3">
+            <div class="text-sm font-black uppercase tracking-wider" style="color:${award.col};">${award.title}</div>
+            <div class="text-4xl sm:text-5xl font-black tabular-nums">${r.score} <span class="text-2xl text-[var(--muted-foreground)]">/ ${r.maxScore}</span></div>
+            <div class="flex flex-wrap justify-center gap-2 text-xs sm:text-sm font-extrabold">
+              <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums">${r.pct}% Score</span>
+              <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums">${r.correctCnt}/${m.questions.length} Correct</span>
+              <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)] tabular-nums">⏱️ ${fmtTime(r.timeSec)}</span>
+              <span class="px-3 py-1 rounded-xl bg-[var(--card)] border border-[var(--border)]" style="color:#d97706;">+${r.score * 5 + 20} Stars ⭐</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+              <button id="res-btn-weak" type="button" class="btn-tactile btn-primary-chunk px-5 py-2.5 rounded-2xl text-sm font-black">Practice ${SECTIONS[weakestId].short} →</button>
+              <button id="res-btn-home" type="button" class="btn-tactile px-5 py-2.5 rounded-2xl text-sm font-extrabold border border-[var(--border)] bg-[var(--card)]">Back Home</button>
+            </div>
+          </div>
+
+          <div class="card-panel p-5 space-y-3">
+            <h2 class="font-black text-base sm:text-lg">Section-Wise Scoreboard</h2>
+            ${secBars}
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-black text-base sm:text-lg">Step-by-Step Paper Review</h2>
+              <div class="flex gap-1.5 overflow-x-auto hide-scrollbar">
+                ${[['all','All'], ['wrong','Mistakes'], ['correct','Correct'], ['flagged','Flagged']].map(([k, l]) =>
+                  `<button type="button" data-rev-filter="${k}" class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer border" style="background:${filter === k ? '#2563eb' : 'var(--card)'}; color:${filter === k ? '#ffffff' : 'var(--foreground)'}; border-color:${filter === k ? '#2563eb' : 'var(--border)'};">${l}</button>`
+                ).join('')}
+              </div>
+            </div>
+            ${reviewList || `<div class="card-panel p-6 text-center text-sm text-[var(--muted-foreground)] font-bold">No questions match this filter!</div>`}
+          </div>
+        </div>`;
+    }
+
+    function bindMockResults() {
+      document.getElementById('res-btn-home').onclick = () => { sfx.tap(); setView('home'); };
+      document.getElementById('res-btn-weak').onclick = () => {
+        sfx.tap();
+        let weakestId = 'logical', lowestPct = 101;
+        SECTION_ORDER.forEach(id => {
+          const b = mockState.result.bySec[id];
+          const bp = b.max > 0 ? Math.round((b.s / b.max) * 100) : 100;
+          if (bp < lowestPct) { lowestPct = bp; weakestId = id; }
+        });
+        startPractice({ mode: 'section', sectionId: weakestId, topicId: null });
+      };
+      document.querySelectorAll('[data-rev-filter]').forEach(b => {
+        b.onclick = () => { sfx.tap(); mockState.reviewFilter = b.dataset.revFilter; render(); };
+      });
+    }
+
+    /* ---------- MISTAKE BANK ---------- */
+    function renderMistakes() {
+      if (mistakeSession && prog.mistakes[mistakeSession.activeIdx]) {
+        const entry = prog.mistakes[mistakeSession.activeIdx];
+        return `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-ms-back-list" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-[var(--border)] bg-[var(--card)]">← Mistake List</button>
+              <span class="text-xs font-extrabold text-[var(--muted-foreground)]">Fix to earn +15 Stars ⭐</span>
+            </div>
+            ${renderQuestionCard(entry.q, {
+              selectedOpt: mistakeSession.selectedOpt,
+              checked: mistakeSession.checked,
+              hintsShown: mistakeSession.hintsShown,
+              feedbackLine: mistakeSession.feedbackLine,
+              earnedStars: mistakeSession.earnedStars || 0,
+              nextLabel: 'Back to Mistake Bank →'
+            })}
+          </div>`;
+      }
+
+      const itemsHtml = prog.mistakes.map((m, idx) => {
+        const s = SECTIONS[m.q.section];
+        return `<div class="card-panel p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2 py-0.5 rounded-lg text-xs font-extrabold" style="background:${s.soft}; color:${s.color};">${s.short}</span>
+              <span class="text-xs font-bold text-[var(--muted-foreground)]">Class ${m.q.grade} • ${escHtml(m.q.topicName)}</span>
+            </div>
+            <div class="font-extrabold text-sm sm:text-base leading-snug">${escHtml(m.q.prompt)}</div>
+          </div>
+          <button type="button" data-retry-ms="${idx}" class="btn-tactile btn-rose-chunk px-4 py-2 rounded-2xl text-xs sm:text-sm font-black shrink-0">Retry →</button>
+        </div>`;
+      }).join('');
+
+      return `
+        <div class="space-y-4 anim-pop">
+          <div class="flex items-center justify-between gap-2">
+            <button id="btn-back-home" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-[var(--border)] bg-[var(--card)]">← Home</button>
+            <h1 class="font-black text-lg sm:text-xl">Mistake Bank</h1>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-black bg-[var(--card)] border border-[var(--border)] tabular-nums">${prog.mistakes.length} saved</span>
+          </div>
+          ${prog.mistakes.length === 0 ? `
+            <div class="card-panel p-10 text-center space-y-3">
+              <div class="text-5xl">🎉</div>
+              <h2 class="text-xl font-black">Your Mistake Bank is sparkling clean!</h2>
+              <p class="text-sm text-[var(--muted-foreground)]">Any question you miss in Practice or Mock Tests appears here so you can retry and master it.</p>
+              <button id="btn-ms-practice" type="button" class="btn-tactile btn-primary-chunk px-6 py-2.5 rounded-2xl text-sm font-black">Start Practicing →</button>
+            </div>` : `
+            <p class="text-sm text-[var(--muted-foreground)]">Every hero learns from tricky questions! Solve one right to clear it and earn <b>+15 bonus Stars</b>.</p>
+            <div class="space-y-3">${itemsHtml}</div>`}
+        </div>`;
+    }
+
+    function bindMistakes() {
+      if (mistakeSession && prog.mistakes[mistakeSession.activeIdx]) {
+        const entry = prog.mistakes[mistakeSession.activeIdx];
+        document.getElementById('btn-ms-back-list').onclick = () => { sfx.tap(); mistakeSession = null; render(); };
+        document.querySelectorAll('[data-opt-idx]').forEach(btn => {
+          btn.onclick = () => { if (!mistakeSession.checked) { sfx.tap(); mistakeSession.selectedOpt = Number(btn.dataset.optIdx); render(); } };
+        });
+        const hb = document.getElementById('btn-show-hint');
+        if (hb) hb.onclick = () => { sfx.hint(); mistakeSession.hintsShown++; render(); };
+        const cb = document.getElementById('btn-check-answer');
+        if (cb) cb.onclick = () => {
+          mistakeSession.checked = true;
+          const isRight = mistakeSession.selectedOpt === entry.q.correctIndex;
+          mistakeSession.feedbackLine = isRight ? 'You conquered this mistake!' : 'Keep going — read the steps carefully!';
+          if (isRight) {
+            sfx.correct();
+            launchConfetti(50);
+            mistakeSession.earnedStars = 15;
+            prog.stars += 15;
+            prog.mistakesFixed += 1;
+            checkBadges();
+            saveProgress();
+            mistakeSession.solved = true;
+          } else {
+            sfx.wrong();
+          }
+          render();
+        };
+        const nb = document.getElementById('btn-next-q');
+        if (nb) nb.onclick = () => {
+          sfx.tap();
+          if (mistakeSession.solved) {
+            prog.mistakes.splice(mistakeSession.activeIdx, 1);
+            saveProgress();
+          }
+          mistakeSession = null;
+          render();
+        };
+        return;
+      }
+
+      document.getElementById('btn-back-home').onclick = () => { sfx.tap(); setView('home'); };
+      const bp = document.getElementById('btn-ms-practice');
+      if (bp) bp.onclick = () => { sfx.tap(); startPractice({ mode: 'all', sectionId: null, topicId: null }); };
+      document.querySelectorAll('[data-retry-ms]').forEach(b => {
+        b.onclick = () => {
+          sfx.tap();
+          mistakeSession = { activeIdx: Number(b.dataset.retryMs), selectedOpt: null, checked: false, hintsShown: 0, feedbackLine: '', earnedStars: 0, solved: false };
+          render();
+        };
+      });
+    }
+
+    /* ---------- STICKERS, BADGES & PROGRESS ---------- */
+    function renderBadges() {
+      const acc = prog.totalAnswered > 0 ? Math.round((prog.totalCorrect / prog.totalAnswered) * 100) : 0;
+      const badgeGrid = BADGES.map(b => {
+        const unlocked = prog.badges.includes(b.id);
+        return `<div class="card-panel p-3.5 flex items-center gap-3 ${unlocked ? '' : 'opacity-50'}" style="${unlocked ? `border-color:${b.color};` : ''}">
+          <div class="shrink-0" style="${unlocked ? '' : 'filter:grayscale(1);'}">${drawBadgeIconSVG(b.icon, b.color)}</div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-sm leading-tight truncate">${escHtml(b.title)} ${unlocked ? '✓' : ''}</div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug mt-0.5">${escHtml(b.desc)}</div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const topicBars = TOPICS.map(t => {
+        const st = prog.topicStats[`${prog.grade}:${t.id}`] || { c: 0, t: 0 };
+        const pct = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
+        const sec = SECTIONS[t.section];
+        return `<div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold">
+            <span class="truncate pr-2">${escHtml(t.name)}</span>
+            <span class="tabular-nums shrink-0" style="color:${st.t ? sec.color : 'var(--muted-foreground)'};">${st.t ? `${st.c}/${st.t} (${pct}%)` : '—'}</span>
+          </div>
+          <div class="h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+            <div class="h-full rounded-full" style="width:${pct}%; background:${sec.color};"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const historyHtml = prog.mockHistory.length === 0
+        ? `<p class="text-sm text-[var(--muted-foreground)]">No mock tests completed yet. Try the 10-question Mini Mock!</p>`
+        : `<div class="space-y-2">${prog.mockHistory.slice(0, 6).map(h => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm">
+              <span class="font-extrabold">${h.type === 'full' ? 'Full Mock' : 'Mini Mock'} • Class ${h.grade} <span class="text-[var(--muted-foreground)] font-semibold">(${h.date})</span></span>
+              <span class="font-black tabular-nums" style="color:${h.pct >= 75 ? '#16a34a' : '#2563eb'};">${h.score}/${h.maxScore} (${h.pct}%)</span>
+            </div>`).join('')}</div>`;
+
+      return `
+        <div class="space-y-5 anim-pop">
+          <div class="flex items-center justify-between gap-2">
+            <button id="btn-back-home" type="button" class="btn-tactile px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border border-[var(--border)] bg-[var(--card)]">← Home</button>
+            <h1 class="font-black text-lg sm:text-xl">Stickers &amp; Progress</h1>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-black bg-[var(--card)] border border-[var(--border)] tabular-nums">${prog.badges.length}/${BADGES.length}</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="card-panel p-4 text-center"><div class="text-2xl font-black tabular-nums" style="color:#f59e0b;">${prog.stars}</div><div class="text-xs font-bold text-[var(--muted-foreground)]">Total Stars</div></div>
+            <div class="card-panel p-4 text-center"><div class="text-2xl font-black tabular-nums" style="color:#f97316;">${prog.bestStreak}</div><div class="text-xs font-bold text-[var(--muted-foreground)]">Best Streak</div></div>
+            <div class="card-panel p-4 text-center"><div class="text-2xl font-black tabular-nums" style="color:#2563eb;">${prog.totalAnswered}</div><div class="text-xs font-bold text-[var(--muted-foreground)]">Solved Qs</div></div>
+            <div class="card-panel p-4 text-center"><div class="text-2xl font-black tabular-nums" style="color:#16a34a;">${acc}%</div><div class="text-xs font-bold text-[var(--muted-foreground)]">Accuracy</div></div>
+          </div>
+
+          <div class="space-y-3">
+            <h2 class="font-black text-base sm:text-lg">Collectible Olympiad Stickers</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">${badgeGrid}</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="card-panel p-5 space-y-3">
+              <h2 class="font-black text-base">Class ${prog.grade} Topic Mastery</h2>
+              <div class="space-y-2.5">${topicBars}</div>
+            </div>
+            <div class="space-y-4">
+              <div class="card-panel p-5 space-y-3">
+                <h2 class="font-black text-base">Recent Mock Tests</h2>
+                ${historyHtml}
+              </div>
+              <div class="card-panel p-5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-extrabold text-sm">Parent Corner: Reset Progress</div>
+                  ${showResetConfirm
+                    ? `<div class="flex gap-1.5">
+                        <button id="btn-reset-cancel" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] cursor-pointer">Cancel</button>
+                        <button id="btn-reset-confirm" type="button" class="px-2.5 py-1 rounded-lg text-xs font-black text-white cursor-pointer" style="background:#ef4444;">Yes, Reset</button>
+                      </div>`
+                    : `<button id="btn-reset-ask" type="button" class="px-3 py-1 rounded-xl text-xs font-extrabold border border-[var(--border)] bg-[var(--background)] hover:border-rose-500 cursor-pointer">Reset Data</button>`}
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  SOF IMO Class 1 &amp; 2 has 35 questions (40 marks) in 60 minutes: 10 Logical Reasoning, 10 Mathematical Reasoning, 10 Everyday Math (1 mark each), and 5 Achievers Section (2 marks each). All progress stays privately on this device.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function bindBadges() {
+      document.getElementById('btn-back-home').onclick = () => { sfx.tap(); setView('home'); };
+      const ask = document.getElementById('btn-reset-ask');
+      if (ask) ask.onclick = () => { showResetConfirm = true; render(); };
+      const cancel = document.getElementById('btn-reset-cancel');
+      if (cancel) cancel.onclick = () => { showResetConfirm = false; render(); };
+      const confirm = document.getElementById('btn-reset-confirm');
+      if (confirm) confirm.onclick = () => {
+        const keepGrade = prog.grade;
+        prog = defaultState();
+        prog.grade = keepGrade;
+        saveProgress();
+        showResetConfirm = false;
+        showToast('Fresh start ready! 🌟');
+        render();
+      };
+    }
+
+    /* =====================================================================
+       10. GLOBAL EVENTS & KEYBOARD SHORTCUTS
+    ===================================================================== */
+    document.getElementById('btn-logo-home').onclick = () => { sfx.tap(); setView('home'); };
+    document.getElementById('btn-pill-stars').onclick = () => { sfx.tap(); showResetConfirm = false; setView('badges'); };
+    document.getElementById('btn-sound-toggle').onclick = () => {
+      prog.sound = !prog.sound;
+      saveProgress();
+      renderHeader();
+      if (prog.sound) sfx.tap();
+    };
+    document.getElementById('btn-grade-1').onclick = () => {
+      if (prog.grade === 1) return;
+      sfx.tap();
+      prog.grade = 1;
+      saveProgress();
+      if (view === 'practice') nextPracticeQuestion();
+      render();
+    };
+    document.getElementById('btn-grade-2').onclick = () => {
+      if (prog.grade === 2) return;
+      sfx.tap();
+      prog.grade = 2;
+      saveProgress();
+      if (view === 'practice') nextPracticeQuestion();
+      render();
+    };
+
+    window.addEventListener('keydown', e => {
+      if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+      const key = e.key.toLowerCase();
+      const mapIdx = { a: 0, '1': 0, b: 1, '2': 1, c: 2, '3': 2, d: 3, '4': 3 };
+
+      if (view === 'practice' && currentQ) {
+        if (key in mapIdx && !checked) {
+          sfx.tap();
+          selectedOpt = mapIdx[key];
+          render();
+        } else if (key === 'h' && !checked && hintsShown < currentQ.hints.length) {
+          sfx.hint();
+          hintsShown++;
+          render();
+        } else if (key === 'enter') {
+          if (!checked && selectedOpt !== null) submitPracticeCheck();
+          else if (checked) { sfx.tap(); nextPracticeQuestion(); render(); }
+        }
+      } else if (view === 'mock_live' && mockState && !mockState.paused) {
+        if (key in mapIdx) {
+          sfx.tap();
+          mockState.answers[mockState.index] = mapIdx[key];
+          render();
+        } else if (key === 'arrowright' && mockState.index < mockState.questions.length - 1) {
+          sfx.tap();
+          mockState.index++;
+          render();
+        } else if (key === 'arrowleft' && mockState.index > 0) {
+          sfx.tap();
+          mockState.index--;
+          render();
+        }
+      }
+    });
+
+    // Expose read-only diagnostics on window for automated QA if needed
+    window.__IMO_TEST__ = { GENERATORS, TOPICS, buildMockPaper };
+
+    // Initial boot
+    render();
+  })();
+  </script>
+</body>
+</html>
